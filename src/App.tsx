@@ -1,5 +1,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from '@mui/material/styles';
+import CssBaseline from '@mui/material/CssBaseline';
+import { launchpadTheme } from './theme';
 import { AuthProvider, RequireAuth, LoginPage, useAuth } from './features/auth';
 import { LaunchpadContainer } from './containers';
 import { UnauthorizedPage, NotFoundPage } from './components';
@@ -17,24 +20,27 @@ const PostLoginRippleHost = () => {
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <PostLoginRippleHost />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/unauthorized" element={<UnauthorizedPage />} />
-          <Route
-            path="/"
-            element={
-              <RequireAuth>
-                <LaunchpadContainer />
-              </RequireAuth>
-            }
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    <ThemeProvider theme={launchpadTheme}>
+      <CssBaseline />
+      <AuthProvider>
+        <PostLoginRippleHost />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/unauthorized" element={<UnauthorizedPage />} />
+            <Route
+              path="/"
+              element={
+                <RequireAuth>
+                  <LaunchpadContainer />
+                </RequireAuth>
+              }
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 };
 

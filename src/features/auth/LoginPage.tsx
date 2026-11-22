@@ -1,8 +1,18 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+import Alert from '@mui/material/Alert';
+import CircularProgress from '@mui/material/CircularProgress';
+import InputAdornment from '@mui/material/InputAdornment';
 import { useAuth } from './AuthContext';
 import { NamiOsLogo } from '../../components/NamiOsLogo';
-import { Lock, Mail, ArrowRight, ShieldCheck, Loader2 } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -34,104 +44,153 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 selection:bg-blue-100 selection:text-blue-900">
-      <div className="w-full max-w-md bg-white rounded-3xl p-8 shadow-xl border border-slate-200/90">
+    <Box
+      sx={{
+        minHeight: '100vh',
+        bgcolor: 'background.default',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        p: 2,
+      }}
+    >
+      <Paper
+        elevation={0}
+        sx={{
+          width: '100%',
+          maxWidth: 440,
+          p: { xs: 3, sm: 4.5 },
+          borderRadius: 4,
+          border: '1px solid',
+          borderColor: 'divider',
+          boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 1px rgba(15, 23, 42, 0.1)',
+        }}
+      >
         {/* Nami OS Brand Header */}
-        <div className="text-center mb-8">
-          <NamiOsLogo size="full" variant="master" className="justify-center mb-3" />
-          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Nami Launchpad</h2>
-          <p className="text-xs text-slate-500 font-medium mt-1">
+        <Box sx={{ textAlign: 'center', mb: 4 }}>
+          <NamiOsLogo size="full" variant="master" sx={{ justifyContent: 'center', mb: 2 }} />
+          <Typography variant="h5" sx={{ fontWeight: 800, color: 'text.primary', letterSpacing: '-0.02em' }}>
+            Nami Launchpad
+          </Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem', mt: 0.5 }}>
             Sign in to the unified property & service launcher
-          </p>
-        </div>
+          </Typography>
+        </Box>
 
         {/* Error Alert */}
         {error && (
-          <div className="mb-6 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold leading-relaxed">
+          <Alert severity="error" sx={{ mb: 3, borderRadius: 2, fontSize: '0.8rem' }}>
             {error}
-          </div>
+          </Alert>
         )}
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+        <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+          <Box>
+            <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.75, display: 'block' }}>
               Email address
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                <Mail className="w-4 h-4" />
-              </div>
-              <input
-                id="login-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@hotelos.io"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-                required
-                autoFocus
-              />
-            </div>
-          </div>
+            </Typography>
+            <TextField
+              id="login-email"
+              type="email"
+              fullWidth
+              size="small"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@hotelos.io"
+              required
+              autoFocus
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Mail size={16} color="#94A3B8" />
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+          </Box>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+          <Box>
+            <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.75, display: 'block' }}>
               Password
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                <Lock className="w-4 h-4" />
-              </div>
-              <input
-                id="login-password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-900 font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-                required
-              />
-            </div>
-          </div>
+            </Typography>
+            <TextField
+              id="login-password"
+              type="password"
+              fullWidth
+              size="small"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              required
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Lock size={16} color="#94A3B8" />
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+          </Box>
 
-          <div className="flex items-center justify-between pt-1">
-            <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-600">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
-              />
-              <span>Remember me</span>
-            </label>
-          </div>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pt: 0.5 }}>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  size="small"
+                  sx={{ color: 'text.secondary', '&.Mui-checked': { color: 'primary.main' } }}
+                />
+              }
+              label={<Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>Remember me</Typography>}
+            />
+          </Box>
 
-          <button
+          <Button
             id="login-submit"
             type="submit"
+            variant="contained"
             disabled={isLoading}
-            className="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-blue-500/20 mt-6 disabled:opacity-50"
+            fullWidth
+            sx={{
+              py: 1.4,
+              mt: 1,
+              bgcolor: '#0F172A',
+              color: '#FFFFFF',
+              fontWeight: 700,
+              fontSize: '0.875rem',
+              borderRadius: 2.5,
+              '&:hover': {
+                bgcolor: 'primary.main',
+              },
+            }}
           >
             {isLoading ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <CircularProgress size={16} color="inherit" />
                 <span>Signing in...</span>
-              </>
+              </Box>
             ) : (
-              <>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <span>Log in</span>
-                <ArrowRight className="w-4 h-4" />
-              </>
+                <ArrowRight size={16} />
+              </Box>
             )}
-          </button>
-        </form>
+          </Button>
+        </Box>
 
-        <div className="mt-8 text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-          <span>Protected by enterprise-grade 256-bit encryption</span>
-        </div>
-      </div>
-    </div>
+        <Box sx={{ mt: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
+          <ShieldCheck size={14} color="#10B981" />
+          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.75rem' }}>
+            Protected by enterprise-grade 256-bit encryption
+          </Typography>
+        </Box>
+      </Paper>
+    </Box>
   );
 };

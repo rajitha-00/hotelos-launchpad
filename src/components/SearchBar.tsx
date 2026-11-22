@@ -1,4 +1,8 @@
 import React, { useRef, useEffect } from 'react';
+import Box from '@mui/material/Box';
+import InputBase from '@mui/material/InputBase';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
 import { Search, X, Command } from 'lucide-react';
 
 interface SearchBarProps {
@@ -24,33 +28,79 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   }, []);
 
   return (
-    <div className="relative w-full">
-      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-        <Search className="w-4 h-4" />
-      </div>
-      <input
-        ref={inputRef}
-        type="text"
+    <Box
+      sx={{
+        position: 'relative',
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        bgcolor: '#F1F5F9',
+        border: '1px solid #E2E8F0',
+        borderRadius: 2.5,
+        px: 1.75,
+        py: 0.5,
+        transition: 'all 0.2s ease',
+        '&:hover': {
+          bgcolor: '#E2E8F0',
+        },
+        '&:focus-within': {
+          bgcolor: '#FFFFFF',
+          borderColor: 'primary.main',
+          boxShadow: '0 0 0 2px rgba(0, 122, 255, 0.15)',
+        },
+      }}
+    >
+      <Box sx={{ display: 'flex', alignItems: 'center', color: '#94A3B8', mr: 1.25 }}>
+        <Search size={18} />
+      </Box>
+      <InputBase
+        inputRef={inputRef}
         value={searchQuery}
         onChange={(e) => onSearchChange(e.target.value)}
         placeholder="Search applications..."
-        className="w-full pl-10 pr-20 py-2.5 bg-slate-100/80 hover:bg-slate-100 focus:bg-white border border-slate-200/90 rounded-2xl text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-2xs"
+        fullWidth
+        sx={{
+          fontSize: '0.875rem',
+          fontWeight: 500,
+          color: 'text.primary',
+          '& input::placeholder': {
+            color: '#94A3B8',
+            opacity: 1,
+          },
+        }}
       />
-      <div className="absolute inset-y-0 right-0 pr-3 flex items-center gap-1.5">
+      <Box sx={{ display: 'flex', alignItems: 'center', ml: 1 }}>
         {searchQuery ? (
-          <button
+          <IconButton
+            size="small"
             onClick={() => onSearchChange('')}
-            className="p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors"
+            sx={{ color: '#94A3B8', '&:hover': { color: '#475569' } }}
           >
-            <X className="w-4 h-4" />
-          </button>
+            <X size={16} />
+          </IconButton>
         ) : (
-          <div className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/80 border border-slate-200 text-[10px] font-bold text-slate-400 shadow-2xs">
-            <Command className="w-2.5 h-2.5" />
-            <span>K</span>
-          </div>
+          <Box
+            sx={{
+              display: { xs: 'none', sm: 'flex' },
+              alignItems: 'center',
+              gap: 0.5,
+              px: 0.75,
+              py: 0.25,
+              borderRadius: 1,
+              bgcolor: '#FFFFFF',
+              border: '1px solid #E2E8F0',
+              color: '#94A3B8',
+              fontSize: '0.65rem',
+              fontWeight: 700,
+            }}
+          >
+            <Command size={10} />
+            <Typography variant="caption" sx={{ fontSize: '0.65rem', fontWeight: 700, lineHeight: 1 }}>
+              K
+            </Typography>
+          </Box>
         )}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 };

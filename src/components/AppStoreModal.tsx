@@ -1,5 +1,11 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import Chip from '@mui/material/Chip';
+import Paper from '@mui/material/Paper';
 import { IAppItem } from '../interfaces';
 import {
   X,
@@ -14,6 +20,7 @@ import {
   Globe,
   Wallet,
   Package,
+  Lock,
 } from 'lucide-react';
 import { LordIconWrapper } from './icons';
 
@@ -42,37 +49,56 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
   const renderFallbackIcon = () => {
     switch (app.id) {
       case 'stay-os':
-        return <Hotel className="w-8 h-8 text-white" />;
+        return <Hotel size={32} color="#FFFFFF" />;
       case 'dine-os':
-        return <UtensilsCrossed className="w-8 h-8 text-white" />;
+        return <UtensilsCrossed size={32} color="#FFFFFF" />;
       case 'super-admin':
-        return <ShieldAlert className="w-8 h-8 text-white" />;
+        return <ShieldAlert size={32} color="#FFFFFF" />;
       case 'payments-os':
-        return <Wallet className="w-8 h-8 text-white" />;
+        return <Wallet size={32} color="#FFFFFF" />;
       case 'inventory-os':
-        return <Package className="w-8 h-8 text-white" />;
+        return <Package size={32} color="#FFFFFF" />;
       case 'public-web':
-        return <Globe className="w-8 h-8 text-white" />;
+        return <Globe size={32} color="#FFFFFF" />;
       default:
-        return <Sparkles className="w-8 h-8 text-white" />;
+        return <Sparkles size={32} color="#FFFFFF" />;
     }
   };
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <Box
+        sx={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 50,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          p: { xs: 1.5, sm: 3 },
+          overflowY: 'auto',
+        }}
+      >
         {/* Dark Backdrop Overlay */}
-        <motion.div
+        <Box
+          component={motion.div}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-md cursor-pointer"
+          sx={{
+            position: 'fixed',
+            inset: 0,
+            bgcolor: 'rgba(15, 23, 42, 0.65)',
+            backdropFilter: 'blur(8px)',
+            cursor: 'pointer',
+          }}
         />
 
         {/* Morphing App Store Modal Container */}
-        <motion.div
+        <Box
+          component={motion.div}
           layoutId={`card-container-${app.id}`}
           transition={{
             type: 'spring',
@@ -80,38 +106,68 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
             damping: 30,
             mass: 0.8,
           }}
-          className="relative w-full max-w-2xl bg-white rounded-[32px] overflow-hidden shadow-2xl border border-slate-200/90 z-10 my-auto text-slate-900"
-          style={{ maxHeight: '90vh', display: 'flex', flexDirection: 'column' }}
+          sx={{
+            position: 'relative',
+            width: '100%',
+            maxWidth: 680,
+            bgcolor: '#FFFFFF',
+            borderRadius: { xs: 4, sm: 6 },
+            overflow: 'hidden',
+            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
+            border: '1px solid #E2E8F0',
+            zIndex: 10,
+            my: 'auto',
+            maxHeight: '90vh',
+            display: 'flex',
+            flexDirection: 'column',
+          }}
         >
-          {/* Top Hero Banner with Animated GIF Preview */}
-          <motion.div
+          {/* Top Hero Banner */}
+          <Box
+            component={motion.div}
             layoutId={`card-image-container-${app.id}`}
-            className="relative h-56 sm:h-64 shrink-0 flex items-center justify-center overflow-hidden select-none"
-            style={{
+            sx={{
+              position: 'relative',
+              height: { xs: 220, sm: 260 },
+              flexShrink: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              overflow: 'hidden',
+              userSelect: 'none',
               background: app.iconBg || 'linear-gradient(135deg, #007AFF 0%, #00C6FF 100%)',
             }}
           >
             {/* Top Gloss Reflection */}
-            <div
+            <Box
               aria-hidden="true"
-              className="absolute top-0 inset-x-0 h-1/2 pointer-events-none"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%)',
+              sx={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                height: '50%',
+                pointerEvents: 'none',
+                background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%)',
               }}
             />
 
-            {/* Ambient Background Blur Glow */}
-            <div className="absolute inset-0 bg-radial from-white/20 to-transparent pointer-events-none" />
-
-            {/* Central Animated GIF / Icon Preview (iOS App Store Showcase) */}
-            <div className="relative z-10 flex flex-col items-center justify-center scale-110 sm:scale-125 transition-transform">
-              <div
-                className="w-24 h-24 rounded-[26px] flex items-center justify-center text-white shadow-2xl border border-white/40 overflow-hidden relative"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.15)',
+            {/* Central Icon Preview */}
+            <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <Box
+                sx={{
+                  width: 96,
+                  height: 96,
+                  borderRadius: '26px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#FFFFFF',
+                  bgcolor: 'rgba(255, 255, 255, 0.15)',
                   backdropFilter: 'blur(12px)',
                   boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.3)',
+                  overflow: 'hidden',
+                  position: 'relative',
                 }}
               >
                 <LordIconWrapper
@@ -120,140 +176,325 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
                   size={64}
                   fallbackIcon={renderFallbackIcon()}
                 />
-              </div>
-            </div>
+              </Box>
+            </Box>
 
             {/* Top Left Category Tag & Title Header */}
-            <motion.div
+            <Box
+              component={motion.div}
               layoutId={`title-container-${app.id}`}
-              className="absolute bottom-4 left-5 sm:bottom-6 sm:left-6 text-white z-10 drop-shadow-md"
+              sx={{
+                position: 'absolute',
+                bottom: { xs: 16, sm: 24 },
+                left: { xs: 20, sm: 24 },
+                color: '#FFFFFF',
+                zIndex: 10,
+              }}
             >
-              <span className="text-xs font-extrabold uppercase tracking-wider text-white/80 bg-black/20 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/20">
-                {app.category}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">
+              <Chip
+                label={app.category}
+                size="small"
+                sx={{
+                  fontWeight: 800,
+                  fontSize: '0.7rem',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  bgcolor: 'rgba(0, 0, 0, 0.25)',
+                  color: '#FFFFFF',
+                  backdropFilter: 'blur(8px)',
+                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  mb: 0.5,
+                }}
+              />
+              <Typography variant="h5" sx={{ fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em', textShadow: '0 2px 4px rgba(0,0,0,0.2)' }}>
                 {app.name}
-              </h2>
-            </motion.div>
+              </Typography>
+            </Box>
 
             {/* Top Right Close Button */}
-            <button
+            <IconButton
               onClick={onClose}
               aria-label="Close"
-              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-md flex items-center justify-center transition-all hover:scale-105 border border-white/20 shadow-md"
+              sx={{
+                position: 'absolute',
+                top: 16,
+                right: 16,
+                zIndex: 20,
+                width: 36,
+                height: 36,
+                borderRadius: '50%',
+                bgcolor: 'rgba(0, 0, 0, 0.4)',
+                color: '#FFFFFF',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 255, 255, 0.25)',
+                '&:hover': {
+                  bgcolor: 'rgba(0, 0, 0, 0.7)',
+                },
+              }}
             >
-              <X className="w-5 h-5 stroke-[2.5]" />
-            </button>
-          </motion.div>
+              <X size={18} />
+            </IconButton>
+          </Box>
 
           {/* Scrollable Detailed App Content Area */}
-          <motion.div
+          <Box
+            component={motion.div}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ delay: 0.12, duration: 0.22 }}
-            className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6"
+            sx={{
+              flex: 1,
+              overflowY: 'auto',
+              p: { xs: 3, sm: 4 },
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+            }}
           >
             {/* Tagline & Quick Metadata Badges */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-              <div>
-                <p className="text-sm font-bold text-blue-600">
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, pb: 2, borderBottom: '1px solid #F1F5F9' }}>
+              <Box>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', fontSize: '0.875rem' }}>
                   {app.tagline}
-                </p>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Operational Cloud Service
-                  </span>
-                </div>
-              </div>
+                </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.75 }}>
+                  <Chip
+                    label="Operational Cloud Service"
+                    size="small"
+                    sx={{
+                      fontWeight: 700,
+                      fontSize: '0.7rem',
+                      bgcolor: 'success.light',
+                      color: 'success.dark',
+                      border: '1px solid rgba(16, 185, 129, 0.2)',
+                    }}
+                  />
+                </Box>
+              </Box>
 
               {app.metrics && (
-                <div className="bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-2xl text-right">
-                  <p className="text-xs text-slate-400 font-semibold uppercase">{app.metrics.label}</p>
-                  <p className="text-sm font-extrabold text-slate-900">{app.metrics.value}</p>
-                </div>
+                <Paper elevation={0} sx={{ bgcolor: '#F8FAFC', border: '1px solid #E2E8F0', px: 2, py: 1, borderRadius: 2.5, textAlign: 'right' }}>
+                  <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.65rem', display: 'block' }}>
+                    {app.metrics.label}
+                  </Typography>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: 'text.primary' }}>
+                    {app.metrics.value}
+                  </Typography>
+                </Paper>
               )}
-            </div>
+            </Box>
 
             {/* About Application */}
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            <Box>
+              <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'text.secondary', mb: 1, display: 'block' }}>
                 Overview & Capabilities
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed font-medium">
+              </Typography>
+              <Typography variant="body2" sx={{ color: 'text.primary', lineHeight: 1.6, fontWeight: 500 }}>
                 {app.description}
-              </p>
-            </div>
+              </Typography>
+            </Box>
 
             {/* Key Features List */}
             {app.features && app.features.length > 0 && (
-              <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-slate-500" />
+              <Box>
+                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'text.secondary', mb: 1.5, display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                  <Layers size={14} />
                   <span>Key Features & Capabilities</span>
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                </Typography>
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1 }}>
                   {app.features.map((feat, idx) => (
-                    <div
+                    <Box
                       key={idx}
-                      className="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-slate-50/90 px-3 py-2 rounded-xl border border-slate-200/70"
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 1,
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                        color: 'text.primary',
+                        bgcolor: '#F8FAFC',
+                        px: 1.5,
+                        py: 1,
+                        borderRadius: 2,
+                        border: '1px solid #E2E8F0',
+                      }}
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                      <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: 'primary.main', flexShrink: 0 }} />
                       <span>{feat}</span>
-                    </div>
+                    </Box>
                   ))}
-                </div>
-              </div>
+                </Box>
+              </Box>
             )}
 
             {/* Authorized Roles */}
             {app.roles && app.roles.length > 0 && (
-              <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-slate-500" />
+              <Box>
+                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'text.secondary', mb: 1, display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                  <Users size={14} />
                   <span>Authorized User Roles</span>
-                </h3>
-                <div className="flex flex-wrap gap-1.5">
+                </Typography>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
                   {app.roles.map((role, idx) => (
-                    <span
+                    <Chip
                       key={idx}
-                      className="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1 rounded-xl border border-slate-200"
-                    >
-                      {role}
-                    </span>
+                      label={role}
+                      size="small"
+                      sx={{
+                        fontWeight: 600,
+                        fontSize: '0.75rem',
+                        bgcolor: '#F1F5F9',
+                        color: '#334155',
+                        border: '1px solid #E2E8F0',
+                      }}
+                    />
                   ))}
-                </div>
-              </div>
+                </Box>
+              </Box>
             )}
-          </motion.div>
+            {/* Subscription & Pricing Matrix */}
+            {app.monthlyPrice !== undefined && app.monthlyPrice > 0 && (
+              <Box>
+                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'text.secondary', mb: 1.5, display: 'block' }}>
+                  Available Subscription Plans
+                </Typography>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    p: 2,
+                    borderRadius: 2.5,
+                    bgcolor: app.isLocked ? '#FFFBEB' : '#F8FAFC',
+                    border: '1px solid',
+                    borderColor: app.isLocked ? '#FDE68A' : '#E2E8F0',
+                  }}
+                >
+                  <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr 1fr' }, gap: 1.5 }}>
+                    <Box sx={{ p: 1.5, bgcolor: '#FFFFFF', borderRadius: 2, border: '1px solid #E2E8F0' }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={600} display="block">
+                        Monthly
+                      </Typography>
+                      <Typography variant="subtitle2" fontWeight={800} color="text.primary">
+                        LKR {app.monthlyPrice.toLocaleString()}
+                        <Typography component="span" variant="caption" color="text.secondary"> /mo</Typography>
+                      </Typography>
+                    </Box>
+
+                    <Box sx={{ p: 1.5, bgcolor: '#FFFFFF', borderRadius: 2, border: '1px solid #E2E8F0' }}>
+                      <Typography variant="caption" color="text.secondary" fontWeight={600} display="flex" alignItems="center" gap={0.5}>
+                        <span>Annual (1-Yr)</span>
+                        <Chip label="2 Mo Free" size="small" sx={{ height: 16, fontSize: '0.6rem', fontWeight: 700, bgcolor: '#DCFCE7', color: '#166534' }} />
+                      </Typography>
+                      <Typography variant="subtitle2" fontWeight={800} color="text.primary">
+                        LKR {app.annualPrice?.toLocaleString()}
+                        <Typography component="span" variant="caption" color="text.secondary"> /yr</Typography>
+                      </Typography>
+                    </Box>
+
+                    <Box sx={{ p: 1.5, bgcolor: '#F0FDF4', borderRadius: 2, border: '1.5px solid #86EFAC' }}>
+                      <Typography variant="caption" color="#166534" fontWeight={700} display="flex" alignItems="center" gap={0.5}>
+                        <span>Pro (2-Yr)</span>
+                        <Chip label="+ Free Web" size="small" sx={{ height: 16, fontSize: '0.6rem', fontWeight: 800, bgcolor: '#FEF08A', color: '#854D0E' }} />
+                      </Typography>
+                      <Typography variant="subtitle2" fontWeight={800} color="#15803D">
+                        LKR {app.pro2YearPrice?.toLocaleString()}
+                        <Typography component="span" variant="caption" color="#166534"> /2yr</Typography>
+                      </Typography>
+                    </Box>
+                  </Box>
+
+                  {app.isLocked && (
+                    <Box sx={{ mt: 1.5, pt: 1.5, borderTop: '1px solid #FDE68A', display: 'flex', alignItems: 'center', gap: 1 }}>
+                      <Lock size={16} color="#B45309" />
+                      <Typography variant="caption" color="#B45309" fontWeight={600}>
+                        This app is locked on your tenant account. Contact your administrator or sales team to enable access.
+                      </Typography>
+                    </Box>
+                  )}
+                </Paper>
+              </Box>
+            )}
+          </Box>
 
           {/* Sticky Bottom Actions Bar */}
-          <div className="p-4 sm:p-5 bg-slate-50/90 backdrop-blur-md border-t border-slate-200/90 flex flex-col sm:flex-row items-center gap-3">
-            <a
-              href={app.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:flex-1 py-3 px-5 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md shadow-slate-900/10 hover:shadow-blue-500/20 active:scale-[0.98]"
-            >
-              <span>Open Application</span>
-              <ExternalLink className="w-4 h-4 stroke-[2.2]" />
-            </a>
+          <Box
+            sx={{
+              p: { xs: 2, sm: 2.5 },
+              bgcolor: 'rgba(248, 250, 252, 0.9)',
+              backdropFilter: 'blur(8px)',
+              borderTop: '1px solid #E2E8F0',
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: 'center',
+              gap: 1.5,
+            }}
+          >
+            {app.isLocked ? (
+              <Button
+                variant="contained"
+                fullWidth
+                startIcon={<Lock size={16} />}
+                href="mailto:support@namios.app?subject=Request App Unlock"
+                sx={{
+                  py: 1.4,
+                  bgcolor: '#F59E0B',
+                  color: '#FFFFFF',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  borderRadius: 2.5,
+                  '&:hover': { bgcolor: '#D97706' },
+                }}
+              >
+                Contact Administrator to Unlock (LKR {app.monthlyPrice?.toLocaleString()}/mo)
+              </Button>
+            ) : (
+              <Button
+                href={app.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="contained"
+                fullWidth
+                endIcon={<ExternalLink size={16} />}
+                sx={{
+                  py: 1.4,
+                  bgcolor: '#0F172A',
+                  color: '#FFFFFF',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  borderRadius: 2.5,
+                  '&:hover': { bgcolor: 'primary.main' },
+                }}
+              >
+                Open Application
+              </Button>
+            )}
 
             {app.docUrl && (
-              <a
+              <Button
                 href={app.docUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto py-3 px-5 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition-colors border border-slate-200 shadow-xs active:scale-[0.98]"
+                variant="outlined"
+                sx={{
+                  py: 1.4,
+                  px: 3,
+                  width: { xs: '100%', sm: 'auto' },
+                  bgcolor: '#FFFFFF',
+                  borderColor: '#E2E8F0',
+                  color: 'text.primary',
+                  fontWeight: 700,
+                  fontSize: '0.85rem',
+                  borderRadius: 2.5,
+                  '&:hover': { bgcolor: '#F8FAFC', borderColor: '#CBD5E1' },
+                }}
+                startIcon={<BookOpen size={16} color="#64748B" />}
               >
-                <BookOpen className="w-4 h-4 text-slate-500" />
-                <span>Documentation</span>
-              </a>
+                Documentation
+              </Button>
             )}
-          </div>
-        </motion.div>
-      </div>
+          </Box>
+        </Box>
+      </Box>
     </AnimatePresence>
   );
 };

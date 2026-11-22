@@ -1,4 +1,7 @@
 import React from 'react';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
 import { ISystemMetrics } from '../interfaces';
 import { LayoutGrid, Activity, Wifi, BedDouble, Users, Utensils } from 'lucide-react';
 
@@ -9,67 +12,104 @@ interface SystemStatsBannerProps {
 export const SystemStatsBanner: React.FC<SystemStatsBannerProps> = ({
   metrics,
 }) => {
+  const statItems = [
+    {
+      label: 'Applications',
+      value: `${metrics.activeAppsCount} Active`,
+      icon: <LayoutGrid size={18} />,
+      iconColor: '#007AFF',
+      bgColor: '#EFF6FF',
+    },
+    {
+      label: 'API Health',
+      value: `${metrics.apiLatencyMs} ms`,
+      icon: <Activity size={18} />,
+      iconColor: '#10B981',
+      bgColor: '#ECFDF5',
+    },
+    {
+      label: 'Server Uptime',
+      value: metrics.systemUptime,
+      icon: <Wifi size={18} />,
+      iconColor: '#6366F1',
+      bgColor: '#EEF2FF',
+    },
+    {
+      label: 'Rooms Tracked',
+      value: metrics.totalRoomsManaged,
+      icon: <BedDouble size={18} />,
+      iconColor: '#F59E0B',
+      bgColor: '#FFFBEB',
+    },
+    {
+      label: 'Staff Active',
+      value: `${metrics.activeStaffCount} Online`,
+      icon: <Users size={18} />,
+      iconColor: '#A855F7',
+      bgColor: '#FAF5FF',
+    },
+    {
+      label: 'F&B Orders',
+      value: `${metrics.activeOrdersCount} Pending`,
+      icon: <Utensils size={18} />,
+      iconColor: '#F43F5E',
+      bgColor: '#FFF1F2',
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 my-4">
-      <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-          <LayoutGrid className="w-4.5 h-4.5" />
-        </div>
-        <div>
-          <p className="text-[11px] font-medium text-slate-500">Applications</p>
-          <p className="text-sm font-bold text-slate-900">{metrics.activeAppsCount} Active</p>
-        </div>
-      </div>
-
-      <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-          <Activity className="w-4.5 h-4.5" />
-        </div>
-        <div>
-          <p className="text-[11px] font-medium text-slate-500">API Health</p>
-          <p className="text-sm font-bold text-slate-900">{metrics.apiLatencyMs} ms</p>
-        </div>
-      </div>
-
-      <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-          <Wifi className="w-4.5 h-4.5" />
-        </div>
-        <div>
-          <p className="text-[11px] font-medium text-slate-500">Server Uptime</p>
-          <p className="text-sm font-bold text-slate-900">{metrics.systemUptime}</p>
-        </div>
-      </div>
-
-      <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-          <BedDouble className="w-4.5 h-4.5" />
-        </div>
-        <div>
-          <p className="text-[11px] font-medium text-slate-500">Rooms Tracked</p>
-          <p className="text-sm font-bold text-slate-900">{metrics.totalRoomsManaged}</p>
-        </div>
-      </div>
-
-      <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-          <Users className="w-4.5 h-4.5" />
-        </div>
-        <div>
-          <p className="text-[11px] font-medium text-slate-500">Staff Active</p>
-          <p className="text-sm font-bold text-slate-900">{metrics.activeStaffCount} Online</p>
-        </div>
-      </div>
-
-      <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-          <Utensils className="w-4.5 h-4.5" />
-        </div>
-        <div>
-          <p className="text-[11px] font-medium text-slate-500">F&B Orders</p>
-          <p className="text-sm font-bold text-slate-900">{metrics.activeOrdersCount} Pending</p>
-        </div>
-      </div>
-    </div>
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: {
+          xs: 'repeat(2, 1fr)',
+          sm: 'repeat(3, 1fr)',
+          lg: 'repeat(6, 1fr)',
+        },
+        gap: 1.5,
+        my: 2,
+      }}
+    >
+      {statItems.map((item, idx) => (
+        <Paper
+          key={idx}
+          elevation={0}
+          sx={{
+            p: 1.75,
+            borderRadius: 3,
+            bgcolor: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.5,
+          }}
+        >
+          <Box
+            sx={{
+              width: 36,
+              height: 36,
+              borderRadius: 2,
+              bgcolor: item.bgColor,
+              color: item.iconColor,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            {item.icon}
+          </Box>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.7rem', fontWeight: 500, display: 'block' }}>
+              {item.label}
+            </Typography>
+            <Typography variant="body2" sx={{ fontWeight: 800, color: 'text.primary', fontSize: '0.85rem' }} noWrap>
+              {item.value}
+            </Typography>
+          </Box>
+        </Paper>
+      ))}
+    </Box>
   );
 };

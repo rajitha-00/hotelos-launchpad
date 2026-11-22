@@ -1,5 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import ButtonBase from '@mui/material/ButtonBase';
+import Chip from '@mui/material/Chip';
 import { IAppItem } from '../interfaces';
 import HotelIcon from '@mui/icons-material/Hotel';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
@@ -9,6 +13,8 @@ import PaymentsIcon from '@mui/icons-material/Payments';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import PublicIcon from '@mui/icons-material/Public';
+import CelebrationIcon from '@mui/icons-material/Celebration';
+import LockIcon from '@mui/icons-material/Lock';
 
 interface AppTileProps {
   app: IAppItem;
@@ -22,6 +28,8 @@ export const AppTile: React.FC<AppTileProps> = ({ app, onSelect }) => {
         return <HotelIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
       case 'dine-os':
         return <RestaurantIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
+      case 'event-os':
+        return <CelebrationIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
       case 'people-hr':
         return <PeopleIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
       case 'super-admin':
@@ -40,7 +48,8 @@ export const AppTile: React.FC<AppTileProps> = ({ app, onSelect }) => {
   };
 
   return (
-    <motion.button
+    <ButtonBase
+      component={motion.button}
       type="button"
       layoutId={`card-container-${app.id}`}
       whileHover={{ scale: 1.08, y: -4 }}
@@ -51,51 +60,117 @@ export const AppTile: React.FC<AppTileProps> = ({ app, onSelect }) => {
         damping: 24,
       }}
       onClick={() => onSelect(app)}
-      className="flex flex-col items-center text-center p-3 rounded-2xl cursor-pointer select-none outline-none group focus:ring-2 focus:ring-blue-400/40"
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        textAlign: 'center',
+        p: 1.5,
+        borderRadius: 4,
+        cursor: 'pointer',
+        userSelect: 'none',
+        outline: 'none',
+        '&:focus-visible': {
+          boxShadow: '0 0 0 3px rgba(0, 122, 255, 0.4)',
+        },
+      }}
     >
       {/* SQUIRCLE APP ICON (iOS App Launcher Design) */}
-      <motion.div
+      <Box
+        component={motion.div}
         layoutId={`card-image-container-${app.id}`}
-        className="relative w-[72px] h-[72px] rounded-[22px] flex items-center justify-center text-white shrink-0 overflow-hidden shadow-lg border border-white/30 group-hover:shadow-xl transition-shadow"
-        style={{
+        sx={{
+          position: 'relative',
+          width: 72,
+          height: 72,
+          borderRadius: '22px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: '#FFFFFF',
+          flexShrink: 0,
+          overflow: 'hidden',
+          border: '1px solid rgba(255, 255, 255, 0.3)',
           background: app.iconBg || 'linear-gradient(135deg, #007AFF 0%, #00C6FF 100%)',
           boxShadow: '0 8px 20px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06)',
+          transition: 'box-shadow 0.2s ease',
+          '&:hover': {
+            boxShadow: '0 12px 28px rgba(0, 0, 0, 0.18)',
+          },
         }}
       >
         {/* Gloss reflection overlay at top */}
-        <div
+        <Box
           aria-hidden="true"
-          className="absolute top-0 inset-x-0 h-[45%] pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%)',
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '45%',
+            pointerEvents: 'none',
+            background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%)',
           }}
         />
 
-        {/* Center Vector Icon from Navbar AppLauncher */}
-        <div className="relative z-10 flex items-center justify-center">
+        {/* Center Vector Icon */}
+        <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {renderNavbarIcon()}
-        </div>
-      </motion.div>
+        </Box>
+      </Box>
 
       {/* APP NAME */}
-      <motion.span
+      <Typography
+        component={motion.span}
         layoutId={`title-container-${app.id}`}
-        className="font-bold text-slate-900 text-xs sm:text-[13px] mt-2 tracking-tight line-clamp-1 max-w-[96px] group-hover:text-blue-600 transition-colors"
+        sx={{
+          fontWeight: 700,
+          color: 'text.primary',
+          fontSize: { xs: '0.75rem', sm: '0.8125rem' },
+          mt: 1,
+          letterSpacing: '-0.01em',
+          maxWidth: 96,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+          transition: 'color 0.15s ease',
+        }}
       >
         {app.name}
-      </motion.span>
+      </Typography>
 
-      {/* BADGE (PILL STYLE) */}
-      {app.badge && (
-        <span
-          className={`mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide shadow-2xs select-none ${
-            app.badgeColor || 'bg-black text-white'
-          }`}
-        >
-          {app.badge}
-        </span>
-      )}
-    </motion.button>
+      {/* BADGE OR LOCK PILL */}
+      {app.isLocked ? (
+        <Chip
+          icon={<LockIcon sx={{ fontSize: '10px !important', color: '#B45309 !important' }} />}
+          label={app.monthlyPrice ? `LKR ${app.monthlyPrice.toLocaleString()}` : 'Upgrade'}
+          size="small"
+          sx={{
+            mt: 0.5,
+            height: 18,
+            fontSize: '0.625rem',
+            fontWeight: 700,
+            bgcolor: '#FEF3C7',
+            color: '#B45309',
+            border: '1px solid #FDE68A',
+            '& .MuiChip-label': { px: 0.75 },
+          }}
+        />
+      ) : app.badge ? (
+        <Chip
+          label={app.badge}
+          size="small"
+          sx={{
+            mt: 0.5,
+            height: 18,
+            fontSize: '0.625rem',
+            fontWeight: 800,
+            letterSpacing: '0.04em',
+            bgcolor: '#000000',
+            color: '#FFFFFF',
+          }}
+        />
+      ) : null}
+    </ButtonBase>
   );
 };

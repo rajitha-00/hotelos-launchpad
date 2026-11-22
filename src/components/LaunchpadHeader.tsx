@@ -1,4 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+import ButtonBase from '@mui/material/ButtonBase';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Avatar from '@mui/material/Avatar';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import Chip from '@mui/material/Chip';
 import { ITenantInfo } from '../interfaces';
 import { useAuth } from '../features/auth/AuthContext';
 import { NamiOsLogo } from './NamiOsLogo';
@@ -21,7 +31,7 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
   tenants = [],
   onSelectTenant,
 }) => {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [currentTime, setCurrentTime] = useState('');
   const { user, logout } = useAuth();
 
@@ -43,128 +53,252 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
     return () => clearInterval(interval);
   }, []);
 
-  const tenantList = tenants;
+  const handleOpenDropdown = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleCloseDropdown = () => {
+    setAnchorEl(null);
+  };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-xs transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <Box
+      component="header"
+      sx={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 40,
+        bgcolor: 'rgba(255, 255, 255, 0.9)',
+        backdropFilter: 'blur(12px)',
+        borderBottom: '1px solid',
+        borderColor: 'divider',
+        transition: 'all 0.2s ease',
+      }}
+    >
+      <Container
+        maxWidth="lg"
+        sx={{
+          height: 64,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 2,
+          px: { xs: 2, sm: 3, md: 4 },
+        }}
+      >
         {/* Nami OS Dynamic Brand Logo */}
         <NamiOsLogo size="compact" variant="master" />
 
         {/* Tenant Switcher, Time & User */}
-        <div className="flex items-center gap-3">
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           {/* Live System Operational Badge */}
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-700 text-xs font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 status-dot-active" />
-            <ShieldCheck className="w-3.5 h-3.5" />
+          <Box
+            sx={{
+              display: { xs: 'none', lg: 'flex' },
+              alignItems: 'center',
+              gap: 0.75,
+              px: 1.25,
+              py: 0.4,
+              borderRadius: 1,
+              bgcolor: 'success.light',
+              border: '1px solid rgba(16, 185, 129, 0.2)',
+              color: 'success.dark',
+              fontSize: '0.7rem',
+              fontWeight: 600,
+            }}
+          >
+            <Box
+              sx={{
+                width: 6,
+                height: 6,
+                borderRadius: '50%',
+                bgcolor: 'success.main',
+              }}
+              className="status-dot-active"
+            />
+            <ShieldCheck size={14} />
             <span>Systems Operational</span>
-          </div>
+          </Box>
 
           {/* Time Clock */}
-          <div className="hidden md:flex items-center gap-1.5 text-xs font-mono font-medium text-slate-600 bg-slate-100/80 px-3 py-1.5 rounded-xl border border-slate-200">
-            <Clock className="w-3.5 h-3.5 text-slate-500" />
+          <Box
+            sx={{
+              display: { xs: 'none', md: 'flex' },
+              alignItems: 'center',
+              gap: 0.75,
+              fontSize: '0.75rem',
+              fontFamily: 'monospace',
+              fontWeight: 600,
+              color: 'text.secondary',
+              bgcolor: '#F1F5F9',
+              px: 1.25,
+              py: 0.5,
+              borderRadius: 1.5,
+              border: '1px solid #E2E8F0',
+            }}
+          >
+            <Clock size={14} color="#64748B" />
             <span>{currentTime || '10:30:00 AM'}</span>
-          </div>
+          </Box>
 
           {/* Tenant Switcher Dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              aria-expanded={dropdownOpen}
+          <Box>
+            <ButtonBase
+              onClick={handleOpenDropdown}
+              aria-haspopup="true"
               aria-label="Select property"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold transition-all shadow-xs"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 1.5,
+                py: 0.6,
+                borderRadius: 1.5,
+                bgcolor: '#F8FAFC',
+                border: '1px solid #E2E8F0',
+                color: 'text.primary',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                transition: 'all 0.15s ease',
+                '&:hover': {
+                  bgcolor: '#F1F5F9',
+                  borderColor: '#CBD5E1',
+                },
+              }}
             >
-              <Building2 className="w-4 h-4 text-blue-600" />
-              <span className="max-w-[130px] sm:max-w-[180px] truncate">
+              <Building2 size={15} color="#007AFF" />
+              <Typography
+                variant="caption"
+                noWrap
+                sx={{
+                  maxWidth: { xs: 110, sm: 170 },
+                  fontWeight: 600,
+                  color: 'text.primary',
+                }}
+              >
                 {activeTenant?.name || 'Select Property'}
-              </span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-            </button>
+              </Typography>
+              <ChevronDown size={14} color="#94A3B8" />
+            </ButtonBase>
 
-            {dropdownOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-10"
-                  onClick={() => setDropdownOpen(false)}
-                />
-                <div className="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 z-20 p-2 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3 py-2 border-b border-slate-100 mb-1">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      Active Property / Tenant
-                    </p>
-                    <p className="text-xs text-slate-600 font-medium">
-                      Select property context
-                    </p>
-                  </div>
-                  {tenantList.length === 0 && (
-                    <p className="px-3 py-3 text-xs text-amber-700 bg-amber-50 rounded-xl">
-                      No property is assigned to this account.
-                    </p>
-                  )}
-                  {tenantList.map((tenant) => (
-                    <button
-                      key={tenant.id}
-                      onClick={() => {
-                        onSelectTenant(tenant);
-                        setDropdownOpen(false);
-                      }}
-                      className={`w-full text-left px-3 py-2.5 rounded-xl text-xs flex items-center justify-between transition-colors ${
-                        activeTenant?.id === tenant.id
-                          ? 'bg-blue-50 text-blue-700 font-bold border border-blue-100'
-                          : 'hover:bg-slate-50 text-slate-700 font-medium'
-                      }`}
-                    >
-                      <div>
-                        <p className="font-semibold text-slate-900">{tenant.name}</p>
-                        <p className="text-[11px] text-slate-500">
-                          {tenant.city}, {tenant.country} • {tenant.roomsCount} Rooms
-                        </p>
-                      </div>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 font-mono text-slate-600 font-bold">
-                        {tenant.tier}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={handleCloseDropdown}
+              PaperProps={{
+                elevation: 3,
+                sx: {
+                  width: 300,
+                  borderRadius: 2.5,
+                  mt: 1,
+                  border: '1px solid #E2E8F0',
+                  p: 0.5,
+                },
+              }}
+            >
+              <Box sx={{ px: 2, py: 1, borderBottom: '1px solid #F1F5F9', mb: 0.5 }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', color: '#94A3B8', letterSpacing: '0.05em', display: 'block' }}>
+                  Active Property / Tenant
+                </Typography>
+                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                  Select property context
+                </Typography>
+              </Box>
+
+              {tenants.length === 0 && (
+                <Box sx={{ px: 2, py: 1.5, bgcolor: '#FEF3C7', borderRadius: 1.5, mx: 1 }}>
+                  <Typography variant="caption" sx={{ color: '#B45309', fontWeight: 600 }}>
+                    No property is assigned to this account.
+                  </Typography>
+                </Box>
+              )}
+
+              {tenants.map((tenant) => (
+                <MenuItem
+                  key={tenant.id}
+                  onClick={() => {
+                    onSelectTenant(tenant);
+                    handleCloseDropdown();
+                  }}
+                  selected={activeTenant?.id === tenant.id}
+                  sx={{
+                    borderRadius: 1.5,
+                    mx: 0.5,
+                    my: 0.25,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <Box>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.primary', fontSize: '0.8rem' }}>
+                      {tenant.name}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.7rem' }}>
+                      {tenant.city}, {tenant.country} • {tenant.roomsCount} Rooms
+                    </Typography>
+                  </Box>
+                  <Chip
+                    label={tenant.tier}
+                    size="small"
+                    sx={{
+                      fontSize: '0.65rem',
+                      fontWeight: 700,
+                      fontFamily: 'monospace',
+                      height: 20,
+                    }}
+                  />
+                </MenuItem>
+              ))}
+            </Menu>
+          </Box>
 
           {/* Authenticated User & Logout */}
-          <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-            {user?.avatarUrl || (typeof window !== 'undefined' && window.localStorage.getItem('hotelos.avatar')) ? (
-              <img
-                src={user?.avatarUrl || window.localStorage.getItem('hotelos.avatar')!}
-                alt={user?.name || 'User'}
-                className="w-8 h-8 rounded-full object-cover border border-slate-200 shadow-xs"
-                onError={(e) => {
-                  (e.currentTarget as HTMLElement).style.display = 'none';
-                }}
-              />
-            ) : (
-              <div className="w-8 h-8 rounded-full bg-blue-100 border border-blue-200 text-blue-800 flex items-center justify-center font-bold text-xs shadow-xs">
-                {user?.name ? user.name.slice(0, 2).toUpperCase() : 'AD'}
-              </div>
-            )}
-            <div className="hidden sm:block text-left">
-              <p className="text-xs font-bold text-slate-900 leading-tight">
-                {user?.name || 'Admin User'}
-              </p>
-              <p className="text-[10px] text-slate-500 leading-tight font-mono">
-                {user?.email || 'admin@hotelos.io'}
-              </p>
-            </div>
-            <button
-              onClick={logout}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors ml-1"
-              title="Sign Out"
-              aria-label="Sign out"
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, pl: 1, borderLeft: '1px solid #E2E8F0' }}>
+            <Avatar
+              src={user?.avatarUrl || (typeof window !== 'undefined' ? window.localStorage.getItem('hotelos.avatar') || '' : '')}
+              alt={user?.name || 'User'}
+              sx={{
+                width: 32,
+                height: 32,
+                borderRadius: 1.5,
+                bgcolor: 'primary.light',
+                color: 'primary.dark',
+                fontWeight: 700,
+                fontSize: '0.75rem',
+                border: '1px solid #E2E8F0',
+              }}
             >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
+              {user?.name ? user.name.slice(0, 2).toUpperCase() : 'AD'}
+            </Avatar>
+
+            <Box sx={{ display: { xs: 'none', sm: 'block' }, textAlign: 'left' }}>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: 'text.primary', display: 'block', lineHeight: 1.2 }}>
+                {user?.name || 'Admin User'}
+              </Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.65rem', fontFamily: 'monospace', display: 'block', lineHeight: 1.2 }}>
+                {user?.email || 'admin@hotelos.io'}
+              </Typography>
+            </Box>
+
+            <Tooltip title="Sign Out">
+              <IconButton
+                onClick={logout}
+                size="small"
+                aria-label="Sign out"
+                sx={{
+                  color: 'text.secondary',
+                  borderRadius: 1.5,
+                  p: 0.75,
+                  '&:hover': { bgcolor: '#F1F5F9', color: 'text.primary' },
+                }}
+              >
+                <LogOut size={16} />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        </Box>
+      </Container>
+    </Box>
   );
 };

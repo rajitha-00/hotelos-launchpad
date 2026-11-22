@@ -1,5 +1,6 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import Box from '@mui/material/Box';
 import { useAuth } from './AuthContext';
 
 export const RequireAuth: React.FC<{ children: React.ReactElement }> = ({ children }) => {
@@ -7,7 +8,7 @@ export const RequireAuth: React.FC<{ children: React.ReactElement }> = ({ childr
   const location = useLocation();
 
   if (isLoading) {
-    return <div className="min-h-screen bg-slate-50" aria-label="Loading authenticated tenant" />;
+    return <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }} aria-label="Loading authenticated tenant" />;
   }
 
   if (!isAuthenticated) {

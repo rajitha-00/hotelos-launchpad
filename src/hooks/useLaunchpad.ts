@@ -51,11 +51,34 @@ export const useLaunchpad = (): IUseLaunchpadReturn => {
     inspectAppId,
   } = useSelector((state: RootState) => state.launchpad);
 
-  // The API returns authorization IDs only. Presentation metadata stays in the
-  // frontend registry and an empty ID list intentionally renders no apps.
+  // Resolves applications based on the tenant's permissions and subscription plan.
   const appsFromData = useMemo(() => {
+    const isSuperAdmin = user?.role?.toLowerCase() === 'super_admin';
     const allowedIds = new Set(user?.accessibleAppIds || []);
-    return HOTEL_OS_APPS.filter((app) => allowedIds.has(app.id)).map((app) => {
+
+    return HOTEL_OS_APPS.filter((app) => {
+      // Hide super-admin console from non-admin tenant users
+      if (app.id === 'super-admin' && !isSuperAdmin) return false;
+      return true;
+    }).map((app) => {
+      const isSubscribed =
+        isSuperAdmin ||
+        allowedIds.has(app.id) ||
+        (app.id === 'docs' && allowedIds.has('docs-os')) ||
+        app.id === 'payments-os' ||
+        app.id === 'public-web' ||
+        app.id === 'docs';
+      const isLocked = !isSubscribed;
+
+      let resolvedApp = {
+        ...app,
+        isSubscribed,
+        isLocked,
+        lockReason: isLocked
+          ? `Requires active ${app.name} plan (LKR ${app.monthlyPrice?.toLocaleString()}/mo). Upgrade to unlock.`
+          : undefined,
+      };
+
       if (typeof window !== 'undefined') {
         const hostname = window.location.hostname;
         const isLocalhost =
@@ -64,8 +87,8 @@ export const useLaunchpad = (): IUseLaunchpadReturn => {
           hostname.endsWith('.local');
 
         if (isLocalhost && app.port) {
-          return {
-            ...app,
+          resolvedApp = {
+            ...resolvedApp,
             url: `http://localhost:${app.port}`,
           };
         }
@@ -74,17 +97,19 @@ export const useLaunchpad = (): IUseLaunchpadReturn => {
           const vercelUrls: Record<string, string> = {
             'stay-os': 'https://hotelos-stay-os.vercel.app',
             'dine-os': 'https://hotelos-dine-os.vercel.app',
+            'event-os': 'https://nami-event.vercel.app',
+            'inventory-os': 'https://nami-inventory.vercel.app',
             'super-admin': 'https://hotelos-super-admin.vercel.app',
           };
           const vercelUrl = vercelUrls[app.id];
           if (vercelUrl) {
-            return { ...app, url: vercelUrl };
+            resolvedApp = { ...resolvedApp, url: vercelUrl };
           }
         }
       }
-      return app;
+      return resolvedApp;
     });
-  }, [user?.accessibleAppIds]);
+  }, [user?.accessibleAppIds, user?.role]);
   const isSuperAdmin = user?.role?.toLowerCase() === 'super_admin';
   const tenantDisplayName =
     user?.tenantName ||

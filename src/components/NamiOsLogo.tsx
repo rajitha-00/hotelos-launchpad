@@ -1,9 +1,13 @@
 import React from 'react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import type { SxProps, Theme } from '@mui/material/styles';
 
 interface NamiOsLogoProps {
   size?: 'icon' | 'compact' | 'full';
   variant?: 'master' | 'stay' | 'dine' | 'control';
   className?: string;
+  sx?: SxProps<Theme>;
   showText?: boolean;
   onClick?: () => void;
 }
@@ -12,6 +16,7 @@ export const NamiOsLogo: React.FC<NamiOsLogoProps> = ({
   size = 'compact',
   variant = 'master',
   className = '',
+  sx,
   showText = true,
   onClick,
 }) => {
@@ -44,38 +49,91 @@ export const NamiOsLogo: React.FC<NamiOsLogoProps> = ({
   };
 
   return (
-    <div
+    <Box
       onClick={onClick}
-      className={`inline-flex items-center gap-2.5 ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      className={className}
+      sx={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 1.25,
+        cursor: onClick ? 'pointer' : 'default',
+        userSelect: 'none',
+        ...sx,
+      }}
     >
       {/* Official NamiOS Mark */}
-      <div
-        className="flex items-center justify-center p-1 rounded-xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md transition-all"
-        style={{ width: dim + 8, height: dim + 8 }}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          p: 0.5,
+          borderRadius: 2.5,
+          bgcolor: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+          width: dim + 8,
+          height: dim + 8,
+          transition: 'all 0.2s ease',
+          '&:hover': {
+            boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+          },
+        }}
       >
         <img
           src="/nami-mark.svg"
           alt="NamiOS Mark"
-          className="w-full h-full object-contain"
+          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
         />
-      </div>
+      </Box>
 
       {/* Brand Typography */}
       {showText && (
-        <div className="flex flex-col text-left">
-          <div className="flex items-center gap-1.5 leading-none">
-            <span className="font-extrabold text-slate-900 text-lg tracking-tight font-sans">
+        <Box sx={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, lineHeight: 1 }}>
+            <Typography
+              component="span"
+              sx={{
+                fontWeight: 800,
+                color: '#0F172A',
+                fontSize: size === 'full' ? '1.25rem' : '1.1rem',
+                letterSpacing: '-0.025em',
+              }}
+            >
               NamiOS
-            </span>
-            <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-slate-900 text-white tracking-widest font-mono">
+            </Typography>
+            <Box
+              component="span"
+              sx={{
+                fontSize: '0.65rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                px: 0.75,
+                py: 0.25,
+                borderRadius: 1,
+                bgcolor: '#0F172A',
+                color: '#FFFFFF',
+                letterSpacing: '0.08em',
+                fontFamily: 'monospace',
+              }}
+            >
               Launchpad
-            </span>
-          </div>
-          <span className="text-[11px] font-semibold text-slate-500 mt-0.5 tracking-wide">
+            </Box>
+          </Box>
+          <Typography
+            variant="caption"
+            sx={{
+              fontWeight: 600,
+              color: '#64748B',
+              fontSize: '0.7rem',
+              mt: 0.25,
+              letterSpacing: '0.01em',
+            }}
+          >
             {getVariantSubtext()}
-          </span>
-        </div>
+          </Typography>
+        </Box>
       )}
-    </div>
+    </Box>
   );
 };

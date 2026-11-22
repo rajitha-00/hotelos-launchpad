@@ -13,6 +13,7 @@ export const getCategoryFilters = (apps: IAppItem[]): ICategoryFilterItem[] => {
     { id: 'DINING', label: 'F&B' },
     { id: 'ADMIN', label: 'Management' },
     { id: 'PUBLIC', label: 'Public Web' },
+    { id: 'DEVELOPER', label: 'Docs & Platform' },
   ];
 
   return categories.map((cat) => {
