@@ -111,7 +111,7 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     lordIconSrc: '/icons/event.gif',
   },
   {
-    id: 'people-hr',
+    id: 'people-os',
     name: 'People (HR)',
     shortName: 'Staff & HR',
     tagline: 'Staff Roster, Attendance & Payroll',
@@ -142,7 +142,7 @@ export const HOTEL_OS_APPS: IAppItem[] = [
       'Staff Leave Requests',
     ],
     isFavorite: true,
-    docUrl: 'https://docs.namios.app/people-hr',
+    docUrl: 'https://docs.namios.app/people-os',
     lordIconSrc: '/icons/people.gif',
   },
   {

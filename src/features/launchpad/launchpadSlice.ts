@@ -12,7 +12,7 @@ interface LaunchpadState {
 const INITIAL_STARRED_APPS = [
   'stay-os',
   'dine-os',
-  'people-hr',
+  'people-os',
   'super-admin',
   'payments-os',
   'inventory-os',

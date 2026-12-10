@@ -30,7 +30,7 @@ export const AppTile: React.FC<AppTileProps> = ({ app, onSelect }) => {
         return <RestaurantIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
       case 'event-os':
         return <CelebrationIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
-      case 'people-hr':
+      case 'people-os':
         return <PeopleIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
       case 'super-admin':
         return <AdminPanelSettingsIcon sx={{ fontSize: 36, color: '#FFFFFF' }} />;
