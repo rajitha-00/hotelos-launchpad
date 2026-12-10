@@ -20,5 +20,12 @@ export default defineConfig({
   server: {
     port: 5001,
     host: true,
+    proxy: {
+      '/api': {
+        target: 'https://hotel-os-be-production-cdc8.up.railway.app',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
 });

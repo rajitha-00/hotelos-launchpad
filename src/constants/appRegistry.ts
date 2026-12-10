@@ -322,7 +322,7 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     lordIconSrc: '/icons/stay.gif',
   },
   {
-    id: 'docs',
+    id: 'docs-os',
     name: 'Nami Docs',
     shortName: 'Docs & Cloud',
     tagline: 'Document Cloud & Developer Manuals',

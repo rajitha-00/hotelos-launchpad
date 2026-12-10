@@ -64,10 +64,8 @@ export const useLaunchpad = (): IUseLaunchpadReturn => {
       const isSubscribed =
         isSuperAdmin ||
         allowedIds.has(app.id) ||
-        (app.id === 'docs' && allowedIds.has('docs-os')) ||
         app.id === 'payments-os' ||
-        app.id === 'public-web' ||
-        app.id === 'docs';
+        app.id === 'public-web';
       const isLocked = !isSubscribed;
 
       let resolvedApp = {
