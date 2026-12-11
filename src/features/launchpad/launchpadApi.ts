@@ -1,20 +1,32 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { firebaseAuth } from '../../app/firebase';
+import { supabase } from '../../app/supabase';
 import { ILaunchpadData, IAppItem, ITenantInfo } from '../../interfaces';
+
+const rawApiUrl = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const baseUrl =
+  !rawApiUrl || rawApiUrl.endsWith('/api/v1') || rawApiUrl.includes('/functions/v1/')
+    ? rawApiUrl
+    : `${rawApiUrl}/api/v1`;
 
 export const launchpadApi = createApi({
   reducerPath: 'launchpadApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL,
+    baseUrl,
     prepareHeaders: async (headers, { getState }) => {
       try {
-        const currentUser = firebaseAuth.currentUser;
-        if (currentUser) {
-          const token = await currentUser.getIdToken();
-          headers.set('authorization', `Bearer ${token}`);
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          headers.set('authorization', `Bearer ${session.access_token}`);
         }
       } catch {
         // Fallback if auth token resolution fails
+      }
+
+      const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+      if (publishableKey) {
+        headers.set('apikey', publishableKey);
       }
 
       const state = getState() as any;

@@ -1,11 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { firebaseAuth } from '../../app/firebase';
-import {
-  signInWithEmailAndPassword,
-  signOut as firebaseSignOut,
-  onAuthStateChanged,
-  User as FirebaseUser,
-} from 'firebase/auth';
+import type { Session } from '@supabase/supabase-js';
+import { supabase } from '../../app/supabase';
 import { ISystemMetrics, ITenantInfo } from '../../interfaces';
 import { useDispatch } from 'react-redux';
 import type { AppDispatch } from '../../app/store';
@@ -49,20 +44,23 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const dispatch = useDispatch<AppDispatch>();
-  // Firebase persists the login. The tenant bootstrap is always fetched again so
+  // Supabase persists the login. The tenant bootstrap is always fetched again so
   // stale local data can never expose another tenant's apps or properties.
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [postLoginRippleRequested, setPostLoginRippleRequested] = useState(false);
 
   // Fetch real context from backend GET /users/me
-  const syncMeContext = async (fbUser: FirebaseUser): Promise<AuthUser> => {
-    const token = await fbUser.getIdToken();
-    const apiUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '';
+  const syncMeContext = async (session: Session): Promise<AuthUser> => {
+    const token = session.access_token;
+    const sbUser = session.user;
+    const rawApiUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '';
+    const apiUrl = rawApiUrl.replace(/\/+$/, '');
     const res = await fetch(`${apiUrl}/users/me`, {
       cache: 'no-store',
       headers: {
         Authorization: `Bearer ${token}`,
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '',
       },
     });
 
@@ -84,8 +82,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     return {
       id: data.user.id,
-      name: data.user.fullName || fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
-      email: data.user.email || fbUser.email || '',
+      name:
+        data.user.fullName ||
+        sbUser.user_metadata?.full_name ||
+        sbUser.user_metadata?.name ||
+        sbUser.email?.split('@')[0] ||
+        'User',
+      email: data.user.email || sbUser.email || '',
       avatarUrl: data.user.avatarUrl || undefined,
       role,
       tenantId: data.organizationId || '',
@@ -104,80 +107,108 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(firebaseAuth, async (fbUser: FirebaseUser | null) => {
+    let isMounted = true;
+
+    const handleSession = async (session: Session | null) => {
+      if (!isMounted) return;
       setIsLoading(true);
       dispatch(clearTenantSession());
       localStorage.removeItem('hotelos.org_id');
       localStorage.removeItem('hotelos.prop_id');
       localStorage.removeItem('hotelos.tenant_name');
       localStorage.removeItem('hotelos.avatar');
-      if (fbUser) {
+
+      if (session?.access_token) {
         try {
-          const authUser = await syncMeContext(fbUser);
-          setUser(authUser);
+          const authUser = await syncMeContext(session);
+          if (isMounted) setUser(authUser);
         } catch {
           // Fail closed: never substitute a tenant user with super-admin/demo data.
-          setUser(null);
+          if (isMounted) setUser(null);
         }
       } else {
-        setUser(null);
+        if (isMounted) setUser(null);
       }
-      setIsLoading(false);
+      if (isMounted) setIsLoading(false);
+    };
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      handleSession(session);
     });
 
-    return () => unsubscribe();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'INITIAL_SESSION') return;
+      handleSession(session);
+    });
+
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
   }, [dispatch]);
 
   const login = async (email: string, pass: string): Promise<{ success: boolean; message?: string }> => {
     setIsLoading(true);
     try {
-      // Step 1: Real Firebase Authentication
-      const cred = await signInWithEmailAndPassword(firebaseAuth, email, pass);
-      if (cred.user) {
+      // Step 1: Supabase Authentication
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password: pass,
+      });
+
+      if (error) {
+        setIsLoading(false);
+        let errorMsg = error.message || 'Invalid email or password.';
+        if (error.message?.toLowerCase().includes('invalid login credentials')) {
+          errorMsg = 'Invalid login credentials. Please check your email and password.';
+        } else if (error.status === 429) {
+          errorMsg = 'Access disabled due to repeated failed attempts. Please try again later.';
+        }
+        return { success: false, message: errorMsg };
+      }
+
+      if (data.session) {
         // Step 2: Bootstrap real /users/me backend context
-        const loggedUser = await syncMeContext(cred.user);
+        const loggedUser = await syncMeContext(data.session);
         setUser(loggedUser);
         setIsLoading(false);
         return { success: true };
       }
+
       setIsLoading(false);
       return { success: false, message: 'Authentication failed' };
     } catch (err: unknown) {
       setIsLoading(false);
-      let errorMsg = 'Invalid email or password.';
-      const errorCode = typeof err === 'object' && err !== null && 'code' in err
-        ? String(err.code)
-        : '';
-      if (errorCode === 'auth/user-not-found' || errorCode === 'auth/wrong-password' || errorCode === 'auth/invalid-credential') {
-        errorMsg = 'Invalid login credentials. Please check your email and password.';
-      } else if (errorCode === 'auth/too-many-requests') {
-        errorMsg = 'Access disabled due to repeated failed attempts. Please try again later.';
-      } else if (err instanceof Error && err.message) {
-        errorMsg = err.message;
-      }
+      const errorMsg = err instanceof Error && err.message ? err.message : 'Invalid email or password.';
       return { success: false, message: errorMsg };
     }
   };
 
   const logout = async () => {
     try {
-      await firebaseSignOut(firebaseAuth);
+      await supabase.auth.signOut();
     } catch {
-      // Ignore firebase signout errors
+      // Ignore supabase signout errors
     }
     setUser(null);
     dispatch(clearTenantSession());
     setPostLoginRippleRequested(false);
     localStorage.removeItem('hotelos.org_id');
     localStorage.removeItem('hotelos.prop_id');
+    localStorage.removeItem('hotelos.tenant_name');
+    localStorage.removeItem('hotelos.avatar');
   };
 
   const refreshContext = async (): Promise<void> => {
-    const currentUser = firebaseAuth.currentUser;
-    if (!currentUser) return;
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    if (!session?.access_token) return;
     setIsLoading(true);
     try {
-      setUser(await syncMeContext(currentUser));
+      setUser(await syncMeContext(session));
     } catch {
       setUser(null);
     } finally {
