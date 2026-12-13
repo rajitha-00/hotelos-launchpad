@@ -54,13 +54,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const syncMeContext = async (session: Session): Promise<AuthUser> => {
     const token = session.access_token;
     const sbUser = session.user;
-    const rawApiUrl = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '';
-    const apiUrl = rawApiUrl.replace(/\/+$/, '');
-    const res = await fetch(`${apiUrl}/users/me`, {
+    const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
+    const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+    if (!supabaseUrl || !supabaseKey) throw new Error('Supabase configuration is missing');
+    const res = await fetch(`${supabaseUrl}/functions/v1/me`, {
       cache: 'no-store',
       headers: {
         Authorization: `Bearer ${token}`,
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '',
+        apikey: supabaseKey,
       },
     });
 
