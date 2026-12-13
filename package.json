@@ -12,7 +12,7 @@
   "dependencies": {
     "@emotion/react": "^11.13.5",
     "@emotion/styled": "^11.13.5",
-    "@hotelos/shared": "file:../hotelos-shared",
+    "@hotelos/shared": "git+https://github.com/rajitha-00/hotelos-shared.git",
     "@mui/icons-material": "^6.1.9",
     "@mui/material": "^6.1.9",
     "@reduxjs/toolkit": "^2.12.0",
@@ -31,5 +31,6 @@
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.7.2",
     "vite": "^5.4.11"
-  }
+  },
+  "packageManager": "pnpm@9.15.9"
 }

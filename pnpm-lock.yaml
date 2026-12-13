@@ -15,8 +15,8 @@ importers:
         specifier: ^11.13.5
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1)
       '@hotelos/shared':
-        specifier: file:../hotelos-shared
-        version: file:../hotelos-shared(2dcec21c5cf3c59ed4f3a46a07453e7a)
+        specifier: git+https://github.com/rajitha-00/hotelos-shared.git
+        version: https://codeload.github.com/rajitha-00/hotelos-shared/tar.gz/2a7b92abd7b60f6fbc3a38e7ccb36335a3191297(2dcec21c5cf3c59ed4f3a46a07453e7a)
       '@mui/icons-material':
         specifier: ^6.1.9
         version: 6.5.0(@mui/material@6.5.0(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.32)(react@18.3.1)
@@ -398,8 +398,9 @@ packages:
     peerDependencies:
       react-hook-form: ^7.0.0
 
-  '@hotelos/shared@file:../hotelos-shared':
-    resolution: {directory: ../hotelos-shared, type: directory}
+  '@hotelos/shared@https://codeload.github.com/rajitha-00/hotelos-shared/tar.gz/2a7b92abd7b60f6fbc3a38e7ccb36335a3191297':
+    resolution: {gitHosted: true, integrity: sha512-adrI92g2fFZtSj8pM9zGLF/RJ/Kfwwum8DKrOY8NMUhjlrZ4gOLTS35zhiw63M4n5oLGtW39j0XdOSfvTeVbhA==, tarball: https://codeload.github.com/rajitha-00/hotelos-shared/tar.gz/2a7b92abd7b60f6fbc3a38e7ccb36335a3191297}
+    version: 0.3.0
     peerDependencies:
       '@emotion/react': ^11.11.0
       '@emotion/styled': ^11.11.0
@@ -1509,7 +1510,7 @@ snapshots:
     dependencies:
       react-hook-form: 7.93.0(@types/react@18.3.32)(react@18.3.1)
 
-  '@hotelos/shared@file:../hotelos-shared(2dcec21c5cf3c59ed4f3a46a07453e7a)':
+  '@hotelos/shared@https://codeload.github.com/rajitha-00/hotelos-shared/tar.gz/2a7b92abd7b60f6fbc3a38e7ccb36335a3191297(2dcec21c5cf3c59ed4f3a46a07453e7a)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@emotion/react': 11.14.0(@types/react@18.3.32)(react@18.3.1)
