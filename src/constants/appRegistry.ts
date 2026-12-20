@@ -303,7 +303,7 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     category: 'DEVELOPER',
     status: 'OPERATIONAL',
     port: 5179,
-    url: 'http://localhost:5179',
+    url: 'https://docs.namios.app',
     devCommand: 'cd nami-docs && pnpm dev',
     iconBg: 'linear-gradient(135deg, #6366F1 0%, #4F46E5 100%)',
     iconColor: '#6366F1',

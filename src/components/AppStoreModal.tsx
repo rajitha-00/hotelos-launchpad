@@ -21,8 +21,9 @@ import {
   Wallet,
   Package,
   Lock,
+  CalendarDays,
+  FileText,
 } from 'lucide-react';
-import { LordIconWrapper } from './icons';
 
 interface AppStoreModalProps {
   app: IAppItem | null;
@@ -46,22 +47,28 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
 
   if (!app) return null;
 
-  const renderFallbackIcon = () => {
+  const renderAppIcon = () => {
     switch (app.id) {
       case 'stay-os':
-        return <Hotel size={32} color="#FFFFFF" />;
+        return <Hotel size={36} strokeWidth={1.9} color="#FFFFFF" />;
       case 'dine-os':
-        return <UtensilsCrossed size={32} color="#FFFFFF" />;
+        return <UtensilsCrossed size={36} strokeWidth={1.9} color="#FFFFFF" />;
+      case 'event-os':
+        return <CalendarDays size={36} strokeWidth={1.9} color="#FFFFFF" />;
+      case 'people-os':
+        return <Users size={36} strokeWidth={1.9} color="#FFFFFF" />;
       case 'super-admin':
-        return <ShieldAlert size={32} color="#FFFFFF" />;
+        return <ShieldAlert size={36} strokeWidth={1.9} color="#FFFFFF" />;
       case 'payments-os':
-        return <Wallet size={32} color="#FFFFFF" />;
+        return <Wallet size={36} strokeWidth={1.9} color="#FFFFFF" />;
       case 'inventory-os':
-        return <Package size={32} color="#FFFFFF" />;
+        return <Package size={36} strokeWidth={1.9} color="#FFFFFF" />;
       case 'public-web':
-        return <Globe size={32} color="#FFFFFF" />;
+        return <Globe size={36} strokeWidth={1.9} color="#FFFFFF" />;
+      case 'docs-os':
+        return <FileText size={36} strokeWidth={1.9} color="#FFFFFF" />;
       default:
-        return <Sparkles size={32} color="#FFFFFF" />;
+        return <Sparkles size={36} strokeWidth={1.9} color="#FFFFFF" />;
     }
   };
 
@@ -96,25 +103,22 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
           }}
         />
 
-        {/* Morphing App Store Modal Container */}
+        {/* App Details Modal Container */}
         <Box
           component={motion.div}
-          layoutId={`card-container-${app.id}`}
-          transition={{
-            type: 'spring',
-            stiffness: 350,
-            damping: 30,
-            mass: 0.8,
-          }}
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.97, y: 8 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           sx={{
             position: 'relative',
             width: '100%',
-            maxWidth: 680,
+            maxWidth: 640,
             bgcolor: '#FFFFFF',
-            borderRadius: { xs: 4, sm: 6 },
+            borderRadius: { xs: '18px', sm: '22px' },
             overflow: 'hidden',
-            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
-            border: '1px solid #E2E8F0',
+            boxShadow: '0 25px 50px -12px rgba(10, 56, 77, 0.28)',
+            border: '1px solid #DCE7DF',
             zIndex: 10,
             my: 'auto',
             maxHeight: '90vh',
@@ -124,21 +128,20 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
         >
           {/* Top Hero Banner */}
           <Box
-            component={motion.div}
-            layoutId={`card-image-container-${app.id}`}
             sx={{
               position: 'relative',
-              height: { xs: 220, sm: 260 },
+              height: { xs: 168, sm: 196 },
               flexShrink: 0,
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
+              justifyContent: 'space-between',
+              px: { xs: 3, sm: 4 },
               overflow: 'hidden',
               userSelect: 'none',
-              background: 'linear-gradient(135deg, #0A384D 0%, #23845D 100%)',
+              background: 'linear-gradient(135deg, #0A384D 0%, #165B62 55%, #23845D 100%)',
             }}
           >
-            {/* Top Gloss Reflection */}
+            {/* Subtle highlight sheen */}
             <Box
               aria-hidden="true"
               sx={{
@@ -146,69 +149,61 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
                 top: 0,
                 left: 0,
                 right: 0,
-                height: '50%',
+                height: '55%',
                 pointerEvents: 'none',
-                background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%)',
+                background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%)',
               }}
             />
 
-            {/* Central Icon Preview */}
-            <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <Box
-                sx={{
-                  width: 96,
-                  height: 96,
-                  borderRadius: '26px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#FFFFFF',
-                  bgcolor: 'rgba(255, 255, 255, 0.15)',
-                  backdropFilter: 'blur(12px)',
-                  boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.3)',
-                  overflow: 'hidden',
-                  position: 'relative',
-                }}
-              >
-                <LordIconWrapper
-                  src={app.lordIconSrc}
-                  trigger={app.lordIconTrigger}
-                  size={64}
-                  fallbackIcon={renderFallbackIcon()}
-                />
-              </Box>
-            </Box>
-
-            {/* Top Left Category Tag & Title Header */}
-            <Box
-              component={motion.div}
-              layoutId={`title-container-${app.id}`}
-              sx={{
-                position: 'absolute',
-                bottom: { xs: 16, sm: 24 },
-                left: { xs: 20, sm: 24 },
-                color: '#FFFFFF',
-                zIndex: 10,
-              }}
-            >
+            {/* Left Category Tag & Title */}
+            <Box sx={{ position: 'relative', zIndex: 2, color: '#FFFFFF', pt: 2 }}>
               <Chip
                 label={app.category}
                 size="small"
                 sx={{
                   fontWeight: 800,
-                  fontSize: '0.7rem',
+                  fontSize: '0.68rem',
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
-                  bgcolor: 'rgba(0, 0, 0, 0.25)',
+                  bgcolor: 'rgba(255, 255, 255, 0.16)',
                   color: '#FFFFFF',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255, 255, 255, 0.25)',
-                  mb: 0.5,
+                  border: '1px solid rgba(255, 255, 255, 0.22)',
+                  mb: 1,
                 }}
               />
-              <Typography variant="h5" sx={{ fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em', textShadow: '0 2px 4px rgba(0,0,0,0.2)' }}>
+              <Typography
+                variant="h4"
+                sx={{
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  fontSize: { xs: '1.5rem', sm: '1.85rem' },
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1.15,
+                }}
+              >
                 {app.name}
               </Typography>
+            </Box>
+
+            {/* Right Crisp Vector Icon Preview */}
+            <Box
+              sx={{
+                position: 'relative',
+                zIndex: 2,
+                width: { xs: 68, sm: 80 },
+                height: { xs: 68, sm: 80 },
+                borderRadius: '20px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                bgcolor: 'rgba(255, 255, 255, 0.14)',
+                border: '1px solid rgba(255, 255, 255, 0.24)',
+                boxShadow: '0 14px 32px rgba(6, 43, 58, 0.28)',
+                flexShrink: 0,
+                mr: { xs: 0, sm: 4 },
+              }}
+            >
+              {renderAppIcon()}
             </Box>
 
             {/* Top Right Close Button */}
