@@ -34,6 +34,7 @@ interface AuthContextType {
   isLoading: boolean;
   postLoginRippleRequested: boolean;
   login: (email: string, pass: string) => Promise<{ success: boolean; message?: string }>;
+  loginWithGoogle: (email: string) => Promise<{ success: boolean; message?: string }>;
   logout: () => Promise<void>;
   refreshContext: () => Promise<void>;
   requestPostLoginRipple: () => void;
@@ -187,6 +188,58 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  const loginWithGoogle = async (email: string): Promise<{ success: boolean; message?: string }> => {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail) {
+      return { success: false, message: 'Enter your work email first.' };
+    }
+
+    const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
+    if (!supabaseUrl) {
+      return { success: false, message: 'Supabase configuration is missing.' };
+    }
+
+    try {
+      const response = await fetch(`${supabaseUrl}/functions/v1/event-google-eligibility`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: normalizedEmail }),
+      });
+
+      let payload: { eligible?: unknown; message?: unknown } = {};
+      try {
+        const result: unknown = await response.json();
+        if (typeof result === 'object' && result !== null) {
+          payload = result as { eligible?: unknown; message?: unknown };
+        }
+      } catch {
+        return { success: false, message: 'Unable to verify Google account eligibility.' };
+      }
+
+      if (!response.ok || payload.eligible !== true) {
+        return {
+          success: false,
+          message:
+            (typeof payload.message === 'string' && payload.message) ||
+            'This Google account is not an accepted NamiOS user.',
+        };
+      }
+
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/login` },
+      });
+      if (error) throw error;
+      return { success: true };
+    } catch (error) {
+      return {
+        success: false,
+        message:
+          error instanceof Error ? error.message : 'Unable to continue with Google sign-in.',
+      };
+    }
+  };
+
   const logout = async () => {
     try {
       await supabase.auth.signOut();
@@ -225,6 +278,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         isLoading,
         postLoginRippleRequested,
         login,
+        loginWithGoogle,
         logout,
         refreshContext,
         requestPostLoginRipple: () => setPostLoginRippleRequested(true),
