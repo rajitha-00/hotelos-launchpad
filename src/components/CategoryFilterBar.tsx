@@ -34,9 +34,12 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
             key={cat.id}
             onClick={() => onSelectCategory(cat.id)}
             sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 0.75,
               px: 1.5,
               py: 0.5,
-              minHeight: 30,
+              minHeight: 32,
               borderRadius: 999,
               fontSize: '0.75rem',
               fontWeight: 600,
@@ -53,7 +56,22 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
               },
             }}
           >
-            {cat.label}
+            <span>{cat.label}</span>
+            <Box
+              component="span"
+              sx={{
+                fontSize: '0.65rem',
+                fontWeight: 700,
+                px: 0.6,
+                py: 0.1,
+                borderRadius: 999,
+                lineHeight: 1.4,
+                bgcolor: isSelected ? 'rgba(255,255,255,0.18)' : '#EEF4F0',
+                color: isSelected ? '#FFFFFF' : '#4D6155',
+              }}
+            >
+              {cat.count}
+            </Box>
           </ButtonBase>
         );
       })}

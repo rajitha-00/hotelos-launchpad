@@ -59,27 +59,30 @@ export const AppGrid: React.FC<AppGridProps> = ({
   }
 
   return (
-    <Box sx={{ width: '100%' }}>
+    <Box
+      sx={{
+        width: '100%',
+        borderRadius: '14px',
+        overflow: 'hidden',
+        bgcolor: '#FFFFFF',
+      }}
+    >
       <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: {
-            xs: 'repeat(2, minmax(0, 1fr))',
-            sm: 'repeat(3, minmax(0, 1fr))',
+            xs: '1fr',
+            sm: 'repeat(2, minmax(0, 1fr))',
+            md: 'repeat(3, minmax(0, 1fr))',
           },
-          gap: { xs: 1, sm: 1.25 },
-          '@media (min-width: 500px)': {
-            gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-          },
-          '@media (max-width: 379px)': {
-            gridTemplateColumns: '1fr',
-          },
+          gap: 0,
         }}
       >
-        {apps.map((app) => (
+        {apps.map((app, index) => (
           <AppTile
             key={app.id}
             app={app}
+            index={index}
             onSelect={onInspectApp}
           />
         ))}

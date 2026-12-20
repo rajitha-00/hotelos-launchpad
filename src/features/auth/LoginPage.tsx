@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link as RouterLink, useNavigate, useLocation } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
@@ -202,6 +202,9 @@ export const LoginPage: React.FC = () => {
               }
               label={<Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500 }}>Remember me</Typography>}
             />
+            <Typography component={RouterLink} to="/forgot-password" variant="caption" color="primary.main">
+              Forgot password?
+            </Typography>
           </Box>
 
           <Button

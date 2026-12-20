@@ -37,6 +37,8 @@ interface AuthContextType {
   postLoginRippleRequested: boolean;
   login: (email: string, pass: string) => Promise<{ success: boolean; message?: string }>;
   loginWithGoogle: (email: string) => Promise<{ success: boolean; message?: string }>;
+  requestPasswordReset: (email: string) => Promise<{ success: boolean; message?: string }>;
+  updatePassword: (password: string) => Promise<{ success: boolean; message?: string }>;
   logout: () => Promise<void>;
   refreshContext: () => Promise<void>;
   requestPostLoginRipple: () => void;
@@ -259,6 +261,28 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     localStorage.removeItem('hotelos.avatar');
   };
 
+  const requestPasswordReset = async (email: string) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email.trim().toLowerCase(),
+      { redirectTo: `${window.location.origin}/reset-password` },
+    );
+    if (error) {
+      return { success: false, message: 'Unable to send reset instructions. Please try again later.' };
+    }
+    return { success: true };
+  };
+
+  const updatePassword = async (password: string) => {
+    if (password.length < 8) {
+      return { success: false, message: 'Password must be at least 8 characters.' };
+    }
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      return { success: false, message: error.message || 'Unable to update password.' };
+    }
+    return { success: true };
+  };
+
   const refreshContext = async (): Promise<void> => {
     const {
       data: { session },
@@ -283,6 +307,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         postLoginRippleRequested,
         login,
         loginWithGoogle,
+        requestPasswordReset,
+        updatePassword,
         logout,
         refreshContext,
         requestPostLoginRipple: () => setPostLoginRippleRequested(true),

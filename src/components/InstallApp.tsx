@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Download } from 'lucide-react';
 import './InstallApp.css';
 interface InstallPrompt extends Event {
   prompt: () => Promise<void>;
@@ -27,7 +28,10 @@ export const InstallApp = () => {
   };
   if (installed) return null;
   return <div className="nami-install">
-    <button type="button" className="nami-install-button" onClick={() => void install()}>Install app</button>
+    <button type="button" className="nami-install-button" onClick={() => void install()}>
+      <Download size={15} aria-hidden="true" />
+      <span>Install app</span>
+    </button>
     <dialog ref={help} aria-labelledby="install-heading">
       <h2 id="install-heading">Add to your home screen</h2>
       <p>On iPhone or iPad, open this app in Safari, tap Share, then Add to Home Screen.</p>

@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { launchpadTheme } from './theme';
-import { AuthProvider, RequireAuth, LoginPage, useAuth } from './features/auth';
+import { AuthProvider, RequireAuth, LoginPage, PasswordResetPage, useAuth } from './features/auth';
 import { LaunchpadContainer } from './containers';
 import { UnauthorizedPage, NotFoundPage } from './components';
 import { PostLoginRipple } from './components/PostLoginRipple/PostLoginRipple';
@@ -27,6 +27,8 @@ export const App: React.FC = () => {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/forgot-password" element={<PasswordResetPage />} />
+            <Route path="/reset-password" element={<PasswordResetPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
             <Route
               path="/"
