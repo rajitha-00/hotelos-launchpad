@@ -34,24 +34,24 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         width: '100%',
         display: 'flex',
         alignItems: 'center',
-        bgcolor: '#F1F5F9',
-        border: '1px solid #E2E8F0',
+        bgcolor: '#FFFFFF',
+        border: '1px solid #DCE7DF',
         borderRadius: 2.5,
         px: 1.75,
-        py: 0.5,
-        transition: 'all 0.2s ease',
+        minHeight: 44,
+        transition: 'background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease',
         '&:hover': {
-          bgcolor: '#E2E8F0',
+          borderColor: '#B9CFC0',
         },
         '&:focus-within': {
           bgcolor: '#FFFFFF',
           borderColor: 'primary.main',
-          boxShadow: '0 0 0 2px rgba(0, 122, 255, 0.15)',
+          boxShadow: '0 0 0 3px rgba(10, 56, 77, 0.12)',
         },
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', color: '#94A3B8', mr: 1.25 }}>
-        <Search size={18} />
+      <Box sx={{ display: 'flex', alignItems: 'center', color: '#6A8174', mr: 1.25 }}>
+        <Search size={17} />
       </Box>
       <InputBase
         inputRef={inputRef}
@@ -64,7 +64,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           fontWeight: 500,
           color: 'text.primary',
           '& input::placeholder': {
-            color: '#94A3B8',
+            color: '#718278',
             opacity: 1,
           },
         }}
@@ -74,7 +74,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           <IconButton
             size="small"
             onClick={() => onSearchChange('')}
-            sx={{ color: '#94A3B8', '&:hover': { color: '#475569' } }}
+            sx={{ color: '#718278', '&:hover': { color: '#0A384D' } }}
           >
             <X size={16} />
           </IconButton>
@@ -88,8 +88,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               py: 0.25,
               borderRadius: 1,
               bgcolor: '#FFFFFF',
-              border: '1px solid #E2E8F0',
-              color: '#94A3B8',
+              border: '1px solid #DCE7DF',
+              color: '#718278',
               fontSize: '0.65rem',
               fontWeight: 700,
             }}

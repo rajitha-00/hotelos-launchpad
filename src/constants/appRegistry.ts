@@ -22,9 +22,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Core',
     badgeColor: '#000000',
     badgeText: 'Property Management',
-    monthlyPrice: 3499,
-    annualPrice: 34990,
-    pro2YearPrice: 62980,
     metrics: {
       label: 'Rooms Tracked',
       value: '142 Active',
@@ -57,9 +54,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Live',
     badgeColor: '#FF6B00',
     badgeText: 'Restaurant & POS',
-    monthlyPrice: 1999,
-    annualPrice: 19990,
-    pro2YearPrice: 35980,
     metrics: {
       label: 'Kitchen Queue',
       value: '18 Orders',
@@ -92,9 +86,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'New',
     badgeColor: '#8B5CF6',
     badgeText: 'Banquets & Events',
-    monthlyPrice: 1999,
-    annualPrice: 19990,
-    pro2YearPrice: 35980,
     metrics: {
       label: 'Active Events',
       value: 'Live',
@@ -127,9 +118,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'HR',
     badgeColor: '#007AFF',
     badgeText: 'Staff & HR',
-    monthlyPrice: 3499,
-    annualPrice: 34990,
-    pro2YearPrice: 62980,
     metrics: {
       label: 'Staff Active',
       value: '34 Online',
@@ -162,9 +150,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Admin',
     badgeColor: '#E2E8F0',
     badgeText: 'Platform Control',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    pro2YearPrice: 0,
     metrics: {
       label: 'MRR Growth',
       value: '+24.5%',
@@ -197,9 +182,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Gateway',
     badgeColor: '#007AFF',
     badgeText: 'Payment Gateway',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    pro2YearPrice: 0,
     metrics: {
       label: 'Today Revenue',
       value: '$42,850',
@@ -233,9 +215,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Stock',
     badgeColor: '#E2E8F0',
     badgeText: 'Stock Engine',
-    monthlyPrice: 2499,
-    annualPrice: 24990,
-    pro2YearPrice: 44980,
     metrics: {
       label: 'Items Tracked',
       value: '1,420 Items',
@@ -268,9 +247,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Standalone AI',
     badgeColor: '#AF52DE',
     badgeText: 'AI Concierge',
-    monthlyPrice: 6999,
-    annualPrice: 69990,
-    pro2YearPrice: 125980,
     metrics: {
       label: 'Guest Queries',
       value: '99.4% Accurate',
@@ -303,9 +279,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Public',
     badgeColor: '#34C759',
     badgeText: 'Direct Booking',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    pro2YearPrice: 0,
     metrics: {
       label: 'Direct Conversion',
       value: '4.8% Rate',
@@ -338,9 +311,6 @@ export const HOTEL_OS_APPS: IAppItem[] = [
     badge: 'Docs',
     badgeColor: '#6366F1',
     badgeText: 'Port 5179',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    pro2YearPrice: 0,
     metrics: {
       label: 'Guides & Specs',
       value: '100% Up-to-date',

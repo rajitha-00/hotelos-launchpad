@@ -135,7 +135,7 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
               justifyContent: 'center',
               overflow: 'hidden',
               userSelect: 'none',
-              background: app.iconBg || 'linear-gradient(135deg, #007AFF 0%, #00C6FF 100%)',
+              background: 'linear-gradient(135deg, #0A384D 0%, #23845D 100%)',
             }}
           >
             {/* Top Gloss Reflection */}
@@ -258,16 +258,33 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', fontSize: '0.875rem' }}>
                   {app.tagline}
                 </Typography>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 0.75 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mt: 0.75 }}>
                   <Chip
-                    label="Operational Cloud Service"
+                    label={app.isAvailable ? 'Available' : 'Unavailable'}
                     size="small"
                     sx={{
                       fontWeight: 700,
                       fontSize: '0.7rem',
-                      bgcolor: 'success.light',
-                      color: 'success.dark',
-                      border: '1px solid rgba(16, 185, 129, 0.2)',
+                      bgcolor: app.isAvailable ? 'success.light' : '#FEF2F2',
+                      color: app.isAvailable ? 'success.dark' : '#B91C1C',
+                      border: app.isAvailable ? '1px solid rgba(16, 185, 129, 0.2)' : '1px solid #FECACA',
+                    }}
+                  />
+                  <Chip
+                    label={
+                      app.hasAdminAccess
+                        ? 'Administrator access'
+                        : app.isLicensed
+                          ? 'Active license'
+                          : 'No active license'
+                    }
+                    size="small"
+                    sx={{
+                      fontWeight: 700,
+                      fontSize: '0.7rem',
+                      bgcolor: app.isLicensed || app.hasAdminAccess ? '#E8F1EB' : '#FFF7ED',
+                      color: app.isLicensed || app.hasAdminAccess ? '#0A384D' : '#C2410C',
+                      border: app.isLicensed || app.hasAdminAccess ? '1px solid #CFE0D4' : '1px solid #FED7AA',
                     }}
                   />
                 </Box>
@@ -353,67 +370,6 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
                 </Box>
               </Box>
             )}
-            {/* Subscription & Pricing Matrix */}
-            {app.monthlyPrice !== undefined && app.monthlyPrice > 0 && (
-              <Box>
-                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'text.secondary', mb: 1.5, display: 'block' }}>
-                  Available Subscription Plans
-                </Typography>
-                <Paper
-                  elevation={0}
-                  sx={{
-                    p: 2,
-                    borderRadius: 2.5,
-                    bgcolor: app.isLocked ? '#FFFBEB' : '#F8FAFC',
-                    border: '1px solid',
-                    borderColor: app.isLocked ? '#FDE68A' : '#E2E8F0',
-                  }}
-                >
-                  <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr 1fr' }, gap: 1.5 }}>
-                    <Box sx={{ p: 1.5, bgcolor: '#FFFFFF', borderRadius: 2, border: '1px solid #E2E8F0' }}>
-                      <Typography variant="caption" color="text.secondary" fontWeight={600} display="block">
-                        Monthly
-                      </Typography>
-                      <Typography variant="subtitle2" fontWeight={800} color="text.primary">
-                        LKR {app.monthlyPrice.toLocaleString()}
-                        <Typography component="span" variant="caption" color="text.secondary"> /mo</Typography>
-                      </Typography>
-                    </Box>
-
-                    <Box sx={{ p: 1.5, bgcolor: '#FFFFFF', borderRadius: 2, border: '1px solid #E2E8F0' }}>
-                      <Typography variant="caption" color="text.secondary" fontWeight={600} display="flex" alignItems="center" gap={0.5}>
-                        <span>Annual (1-Yr)</span>
-                        <Chip label="2 Mo Free" size="small" sx={{ height: 16, fontSize: '0.6rem', fontWeight: 700, bgcolor: '#DCFCE7', color: '#166534' }} />
-                      </Typography>
-                      <Typography variant="subtitle2" fontWeight={800} color="text.primary">
-                        LKR {app.annualPrice?.toLocaleString()}
-                        <Typography component="span" variant="caption" color="text.secondary"> /yr</Typography>
-                      </Typography>
-                    </Box>
-
-                    <Box sx={{ p: 1.5, bgcolor: '#F0FDF4', borderRadius: 2, border: '1.5px solid #86EFAC' }}>
-                      <Typography variant="caption" color="#166534" fontWeight={700} display="flex" alignItems="center" gap={0.5}>
-                        <span>Pro (2-Yr)</span>
-                        <Chip label="+ Free Web" size="small" sx={{ height: 16, fontSize: '0.6rem', fontWeight: 800, bgcolor: '#FEF08A', color: '#854D0E' }} />
-                      </Typography>
-                      <Typography variant="subtitle2" fontWeight={800} color="#15803D">
-                        LKR {app.pro2YearPrice?.toLocaleString()}
-                        <Typography component="span" variant="caption" color="#166534"> /2yr</Typography>
-                      </Typography>
-                    </Box>
-                  </Box>
-
-                  {app.isLocked && (
-                    <Box sx={{ mt: 1.5, pt: 1.5, borderTop: '1px solid #FDE68A', display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <Lock size={16} color="#B45309" />
-                      <Typography variant="caption" color="#B45309" fontWeight={600}>
-                        This app is locked on your tenant account. Contact your administrator or sales team to enable access.
-                      </Typography>
-                    </Box>
-                  )}
-                </Paper>
-              </Box>
-            )}
           </Box>
 
           {/* Sticky Bottom Actions Bar */}
@@ -434,18 +390,19 @@ export const AppStoreModal: React.FC<AppStoreModalProps> = ({
                 variant="contained"
                 fullWidth
                 startIcon={<Lock size={16} />}
-                href="mailto:support@namios.app?subject=Request App Unlock"
+                href={app.isAvailable ? 'mailto:support@namios.app?subject=Request%20App%20License' : undefined}
+                disabled={!app.isAvailable}
                 sx={{
                   py: 1.4,
-                  bgcolor: '#F59E0B',
+                  bgcolor: app.isAvailable ? '#0A384D' : '#94A3B8',
                   color: '#FFFFFF',
                   fontWeight: 700,
                   fontSize: '0.85rem',
                   borderRadius: 2.5,
-                  '&:hover': { bgcolor: '#D97706' },
+                  '&:hover': { bgcolor: app.isAvailable ? 'primary.main' : '#94A3B8' },
                 }}
               >
-                Contact Administrator to Unlock (LKR {app.monthlyPrice?.toLocaleString()}/mo)
+                {app.isAvailable ? 'Request License' : 'Currently Unavailable'}
               </Button>
             ) : (
               <Button

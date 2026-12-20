@@ -58,7 +58,7 @@ export const AppCard: React.FC<AppCardProps> = ({
         <Chip
           size="small"
           icon={<Lock size={11} />}
-          label={app.monthlyPrice ? `LKR ${app.monthlyPrice.toLocaleString()}/mo` : 'Locked'}
+          label={!app.isAvailable ? 'Unavailable' : 'No License'}
           sx={{
             height: 22,
             fontSize: '0.65rem',
@@ -335,7 +335,7 @@ export const AppCard: React.FC<AppCardProps> = ({
               '&:hover': { bgcolor: '#D97706' },
             }}
           >
-            Upgrade
+            View Access
           </Button>
         ) : (
           <Button

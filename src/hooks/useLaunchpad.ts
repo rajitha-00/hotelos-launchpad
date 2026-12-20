@@ -51,30 +51,28 @@ export const useLaunchpad = (): IUseLaunchpadReturn => {
     inspectAppId,
   } = useSelector((state: RootState) => state.launchpad);
 
-  // Resolves applications based on the tenant's permissions and subscription plan.
+  // Resolve access using the platform availability and active license state.
   const appsFromData = useMemo(() => {
     const isSuperAdmin = user?.role?.toLowerCase() === 'super_admin';
-    const allowedIds = new Set(user?.accessibleAppIds || []);
+    const availableIds = new Set(user?.availableAppIds || []);
+    const licensedIds = new Set(user?.licensedAppIds || []);
 
     return HOTEL_OS_APPS.filter((app) => {
       // Hide super-admin console from non-admin tenant users
       if (app.id === 'super-admin' && !isSuperAdmin) return false;
       return true;
     }).map((app) => {
-      const isSubscribed =
-        isSuperAdmin ||
-        allowedIds.has(app.id) ||
-        app.id === 'payments-os' ||
-        app.id === 'public-web';
-      const isLocked = !isSubscribed;
+      const isAvailable = availableIds.has(app.id);
+      const isLicensed = licensedIds.has(app.id);
+      const hasAdminAccess = isSuperAdmin && isAvailable;
+      const isLocked = !isAvailable || (!isLicensed && !isSuperAdmin);
 
       let resolvedApp = {
         ...app,
-        isSubscribed,
+        isAvailable,
+        isLicensed,
+        hasAdminAccess,
         isLocked,
-        lockReason: isLocked
-          ? `Requires active ${app.name} plan (LKR ${app.monthlyPrice?.toLocaleString()}/mo). Upgrade to unlock.`
-          : undefined,
       };
 
       if (typeof window !== 'undefined') {
@@ -107,7 +105,7 @@ export const useLaunchpad = (): IUseLaunchpadReturn => {
       }
       return resolvedApp;
     });
-  }, [user?.accessibleAppIds, user?.role]);
+  }, [user?.availableAppIds, user?.licensedAppIds, user?.role]);
   const isSuperAdmin = user?.role?.toLowerCase() === 'super_admin';
   const tenantDisplayName =
     user?.tenantName ||

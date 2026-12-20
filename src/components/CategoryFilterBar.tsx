@@ -20,7 +20,7 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
       sx={{
         display: 'flex',
         alignItems: 'center',
-        gap: 1,
+        gap: 0.75,
         overflowX: 'auto',
         pb: 0.5,
         scrollbarWidth: 'none',
@@ -34,21 +34,22 @@ export const CategoryFilterBar: React.FC<CategoryFilterBarProps> = ({
             key={cat.id}
             onClick={() => onSelectCategory(cat.id)}
             sx={{
-              px: 1.75,
-              py: 0.6,
-              borderRadius: 1.5,
+              px: 1.5,
+              py: 0.5,
+              minHeight: 30,
+              borderRadius: 999,
               fontSize: '0.75rem',
               fontWeight: 600,
               whiteSpace: 'nowrap',
-              transition: 'all 0.15s ease',
-              bgcolor: isSelected ? '#000000' : '#FFFFFF',
+              transition: 'background-color 150ms ease, border-color 150ms ease, color 150ms ease',
+              bgcolor: isSelected ? '#0A384D' : '#FFFFFF',
               color: isSelected ? '#FFFFFF' : '#1E293B',
               border: '1px solid',
-              borderColor: isSelected ? '#000000' : '#E2E8F0',
-              boxShadow: isSelected ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+              borderColor: isSelected ? '#0A384D' : '#DCE7DF',
+              boxShadow: isSelected ? '0 1px 3px rgba(10,56,77,0.16)' : 'none',
               '&:hover': {
-                bgcolor: isSelected ? '#0F172A' : '#F8FAFC',
-                borderColor: isSelected ? '#0F172A' : '#CBD5E1',
+                bgcolor: isSelected ? '#062B3A' : '#F0F6F1',
+                borderColor: isSelected ? '#062B3A' : '#B9CFC0',
               },
             }}
           >

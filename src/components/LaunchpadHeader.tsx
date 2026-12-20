@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -8,15 +8,12 @@ import MenuItem from '@mui/material/MenuItem';
 import Avatar from '@mui/material/Avatar';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import Chip from '@mui/material/Chip';
 import { ITenantInfo } from '../interfaces';
 import { useAuth } from '../features/auth/AuthContext';
 import { NamiOsLogo } from './NamiOsLogo';
 import {
   Building2,
   ChevronDown,
-  ShieldCheck,
-  Clock,
   LogOut,
 } from 'lucide-react';
 
@@ -32,26 +29,7 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
   onSelectTenant,
 }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const [currentTime, setCurrentTime] = useState('');
   const { user, logout } = useAuth();
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setCurrentTime(
-        now.toLocaleTimeString('en-US', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true,
-        })
-      );
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleOpenDropdown = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -68,17 +46,16 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
         position: 'sticky',
         top: 0,
         zIndex: 40,
-        bgcolor: 'rgba(255, 255, 255, 0.9)',
-        backdropFilter: 'blur(12px)',
+        bgcolor: 'rgba(245, 248, 243, 0.94)',
+        backdropFilter: 'blur(16px)',
         borderBottom: '1px solid',
-        borderColor: 'divider',
-        transition: 'all 0.2s ease',
+        borderColor: '#E1E9E2',
       }}
     >
       <Container
         maxWidth="lg"
         sx={{
-          height: 64,
+          height: 56,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -86,62 +63,10 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
           px: { xs: 2, sm: 3, md: 4 },
         }}
       >
-        {/* Nami OS Dynamic Brand Logo */}
-        <NamiOsLogo size="compact" variant="master" />
+        <NamiOsLogo size="icon" variant="master" showText={false} />
 
-        {/* Tenant Switcher, Time & User */}
+        {/* Tenant Switcher & User */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          {/* Live System Operational Badge */}
-          <Box
-            sx={{
-              display: { xs: 'none', lg: 'flex' },
-              alignItems: 'center',
-              gap: 0.75,
-              px: 1.25,
-              py: 0.4,
-              borderRadius: 1,
-              bgcolor: 'success.light',
-              border: '1px solid rgba(16, 185, 129, 0.2)',
-              color: 'success.dark',
-              fontSize: '0.7rem',
-              fontWeight: 600,
-            }}
-          >
-            <Box
-              sx={{
-                width: 6,
-                height: 6,
-                borderRadius: '50%',
-                bgcolor: 'success.main',
-              }}
-              className="status-dot-active"
-            />
-            <ShieldCheck size={14} />
-            <span>Systems Operational</span>
-          </Box>
-
-          {/* Time Clock */}
-          <Box
-            sx={{
-              display: { xs: 'none', md: 'flex' },
-              alignItems: 'center',
-              gap: 0.75,
-              fontSize: '0.75rem',
-              fontFamily: 'monospace',
-              fontWeight: 600,
-              color: 'text.secondary',
-              bgcolor: '#F1F5F9',
-              px: 1.25,
-              py: 0.5,
-              borderRadius: 1.5,
-              border: '1px solid #E2E8F0',
-            }}
-          >
-            <Clock size={14} color="#64748B" />
-            <span>{currentTime || '10:30:00 AM'}</span>
-          </Box>
-
-          {/* Tenant Switcher Dropdown */}
           <Box>
             <ButtonBase
               onClick={handleOpenDropdown}
@@ -154,19 +79,19 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
                 px: 1.5,
                 py: 0.6,
                 borderRadius: 1.5,
-                bgcolor: '#F8FAFC',
-                border: '1px solid #E2E8F0',
+                bgcolor: '#FFFFFF',
+                border: '1px solid #DCE7DF',
                 color: 'text.primary',
                 fontSize: '0.75rem',
                 fontWeight: 600,
-                transition: 'all 0.15s ease',
+                transition: 'background-color 150ms ease, border-color 150ms ease',
                 '&:hover': {
-                  bgcolor: '#F1F5F9',
-                  borderColor: '#CBD5E1',
+                  bgcolor: '#F0F6F1',
+                  borderColor: '#B9CFC0',
                 },
               }}
             >
-              <Building2 size={15} color="#007AFF" />
+              <Building2 size={15} color="#0A384D" />
               <Typography
                 variant="caption"
                 noWrap
@@ -178,7 +103,7 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
               >
                 {activeTenant?.name || 'Select Property'}
               </Typography>
-              <ChevronDown size={14} color="#94A3B8" />
+              <ChevronDown size={14} color="#718278" />
             </ButtonBase>
 
             <Menu
@@ -191,13 +116,13 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
                   width: 300,
                   borderRadius: 2.5,
                   mt: 1,
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid #DCE7DF',
                   p: 0.5,
                 },
               }}
             >
               <Box sx={{ px: 2, py: 1, borderBottom: '1px solid #F1F5F9', mb: 0.5 }}>
-                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', color: '#94A3B8', letterSpacing: '0.05em', display: 'block' }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', color: '#718278', letterSpacing: '0.05em', display: 'block' }}>
                   Active Property / Tenant
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -235,26 +160,15 @@ export const LaunchpadHeader: React.FC<LaunchpadHeaderProps> = ({
                       {tenant.name}
                     </Typography>
                     <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.7rem' }}>
-                      {tenant.city}, {tenant.country} • {tenant.roomsCount} Rooms
+                      {[tenant.city, tenant.country].filter(Boolean).join(', ')}
                     </Typography>
                   </Box>
-                  <Chip
-                    label={tenant.tier}
-                    size="small"
-                    sx={{
-                      fontSize: '0.65rem',
-                      fontWeight: 700,
-                      fontFamily: 'monospace',
-                      height: 20,
-                    }}
-                  />
                 </MenuItem>
               ))}
             </Menu>
           </Box>
 
-          {/* Authenticated User & Logout */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, pl: 1, borderLeft: '1px solid #E2E8F0' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, pl: 1, borderLeft: '1px solid #DCE7DF' }}>
             <Avatar
               src={user?.avatarUrl || (typeof window !== 'undefined' ? window.localStorage.getItem('hotelos.avatar') || '' : '')}
               alt={user?.name || 'User'}

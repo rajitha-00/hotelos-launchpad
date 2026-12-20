@@ -39,12 +39,10 @@ export interface IAppItem {
   docUrl: string;
   lordIconSrc: string;
   lordIconTrigger?: string;
-  monthlyPrice?: number;
-  annualPrice?: number;
-  pro2YearPrice?: number;
-  isSubscribed?: boolean;
+  isAvailable?: boolean;
+  isLicensed?: boolean;
+  hasAdminAccess?: boolean;
   isLocked?: boolean;
-  lockReason?: string;
 }
 
 export interface ITenantInfo {

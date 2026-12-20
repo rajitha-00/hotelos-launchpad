@@ -16,6 +16,8 @@ export interface AuthUser {
   tenantName?: string;
   propertyId?: string;
   accessibleAppIds?: string[];
+  availableAppIds: string[];
+  licensedAppIds: string[];
   property?: {
     id: string;
     name: string;
@@ -97,6 +99,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       tenantName,
       propertyId: data.property?.id || undefined,
       accessibleAppIds: Array.isArray(data.user.accessibleAppIds) ? data.user.accessibleAppIds : [],
+      availableAppIds: Array.isArray(data.user.availableAppIds) ? data.user.availableAppIds : [],
+      licensedAppIds: Array.isArray(data.user.licensedAppIds) ? data.user.licensedAppIds : [],
       property: data.property
         ? {
             ...data.property,

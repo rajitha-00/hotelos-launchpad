@@ -8,9 +8,7 @@ import { SearchX } from 'lucide-react';
 
 interface AppGridProps {
   apps: IAppItem[];
-  favoriteApps: IAppItem[];
   searchQuery: string;
-  onToggleFavorite: (id: string) => void;
   onInspectApp: (app: IAppItem) => void;
 }
 
@@ -24,12 +22,12 @@ export const AppGrid: React.FC<AppGridProps> = ({
       <Paper
         elevation={0}
         sx={{
-          borderRadius: 4,
-          p: 6,
+          borderRadius: 3,
+          p: { xs: 4, sm: 6 },
           textAlign: 'center',
-          border: '1px solid #E2E8F0',
+          border: '1px solid #DCE7DF',
           my: 4,
-          maxWidth: 480,
+          maxWidth: 560,
           mx: 'auto',
           bgcolor: '#FFFFFF',
         }}
@@ -39,8 +37,8 @@ export const AppGrid: React.FC<AppGridProps> = ({
             width: 48,
             height: 48,
             borderRadius: 3,
-            bgcolor: '#F1F5F9',
-            color: '#94A3B8',
+            bgcolor: '#E8F1EB',
+            color: '#0A384D',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -51,29 +49,31 @@ export const AppGrid: React.FC<AppGridProps> = ({
           <SearchX size={24} />
         </Box>
         <Typography variant="subtitle1" sx={{ fontWeight: 800, color: 'text.primary', mb: 0.5 }}>
-          No Applications Found
+          No applications found
         </Typography>
         <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', maxWidth: 320, mx: 'auto', lineHeight: 1.5 }}>
-          No matches for &quot;{searchQuery}&quot;. Try searching for &quot;PMS&quot;, &quot;POS&quot;, &quot;Admin&quot;, or port numbers like &quot;5174&quot;.
+          No matches for &quot;{searchQuery}&quot;. Try another app name or category.
         </Typography>
       </Paper>
     );
   }
 
   return (
-    <Box sx={{ width: '100%', py: 2 }}>
+    <Box sx={{ width: '100%' }}>
       <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: {
-            xs: 'repeat(2, 1fr)',
-            sm: 'repeat(3, 1fr)',
-            md: 'repeat(4, 1fr)',
-            lg: 'repeat(5, 1fr)',
+            xs: 'repeat(2, minmax(0, 1fr))',
+            sm: 'repeat(3, minmax(0, 1fr))',
           },
-          rowGap: 4,
-          columnGap: { xs: 2, sm: 4 },
-          justifyItems: 'center',
+          gap: { xs: 1, sm: 1.25 },
+          '@media (min-width: 500px)': {
+            gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+          },
+          '@media (max-width: 379px)': {
+            gridTemplateColumns: '1fr',
+          },
         }}
       >
         {apps.map((app) => (

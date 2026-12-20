@@ -111,7 +111,7 @@ export const NamiOsLogo: React.FC<NamiOsLogoProps> = ({
                 px: 0.75,
                 py: 0.25,
                 borderRadius: 1,
-                bgcolor: '#0F172A',
+                bgcolor: '#0A384D',
                 color: '#FFFFFF',
                 letterSpacing: '0.08em',
                 fontFamily: 'monospace',

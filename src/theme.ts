@@ -4,15 +4,15 @@ export const launchpadTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#007AFF',
-      light: '#47A1FF',
-      dark: '#0056B3',
+      main: '#0A384D',
+      light: '#2D7183',
+      dark: '#062B3A',
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#5856D6',
-      light: '#7A79E0',
-      dark: '#3634A3',
+      main: '#23845D',
+      light: '#58A77F',
+      dark: '#14633C',
       contrastText: '#FFFFFF',
     },
     success: {
@@ -34,13 +34,13 @@ export const launchpadTheme = createTheme({
       contrastText: '#FFFFFF',
     },
     info: {
-      main: '#007AFF',
-      light: '#E5F1FF',
-      dark: '#0056B3',
+      main: '#0A384D',
+      light: '#E8F1F4',
+      dark: '#062B3A',
       contrastText: '#FFFFFF',
     },
     background: {
-      default: '#F8FAFC',
+      default: '#F5F8F3',
       paper: '#FFFFFF',
     },
     text: {
@@ -78,7 +78,7 @@ export const launchpadTheme = createTheme({
           borderRadius: 10,
           boxShadow: 'none',
           '&:hover': {
-            boxShadow: '0 4px 12px rgba(0, 122, 255, 0.16)',
+            boxShadow: '0 4px 12px rgba(10, 56, 77, 0.16)',
           },
         },
       },
@@ -102,7 +102,7 @@ export const launchpadTheme = createTheme({
             borderColor: '#CBD5E1',
           },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#007AFF',
+            borderColor: '#0A384D',
             borderWidth: '1.5px',
           },
         },

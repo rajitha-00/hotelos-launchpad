@@ -1,11 +1,11 @@
 :root {
-  --bg-primary: #f8fafc;
+  --bg-primary: #f5f8f3;
   --bg-surface: #ffffff;
   --bg-glass: rgba(255, 255, 255, 0.85);
-  --border-light: #e2e8f0;
+  --border-light: #dce7df;
   --text-main: #0f172a;
   --text-muted: #64748b;
-  --primary-accent: #007aff;
+  --primary-accent: #0a384d;
 }
 
 * {
