@@ -111,5 +111,100 @@ export const launchpadTheme = createTheme({
         },
       },
     },
+    MuiDialog: {
+      styleOverrides: {
+        root: {
+          'html[data-keyboard-open="true"] & .MuiDialog-container, html[data-compact-height="true"] & .MuiDialog-container': {
+            alignItems: 'flex-start',
+            paddingTop: 'max(4px, var(--app-vvk-offset-top, 0px))',
+            overflowY: 'auto',
+          },
+          '@media (max-height: 540px)': {
+            '& .MuiDialog-container': {
+              alignItems: 'flex-start',
+              paddingTop: 'max(4px, var(--app-vvk-offset-top, 0px))',
+              overflowY: 'auto',
+            },
+            '& .MuiDialog-paper': {
+              margin: '6px 12px',
+              maxHeight: 'calc(var(--app-vh, 100dvh) - 12px)',
+              display: 'flex',
+              flexDirection: 'column',
+              '& > form': {
+                display: 'flex',
+                flexDirection: 'column',
+                flex: '1 1 auto',
+                minHeight: 0,
+                maxHeight: '100%',
+                overflow: 'hidden',
+              },
+            },
+          },
+        },
+        paper: {
+          'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+            margin: '6px 12px',
+            maxHeight: 'calc(var(--app-vh, 100dvh) - 12px)',
+            display: 'flex',
+            flexDirection: 'column',
+          },
+          'html[data-keyboard-open="true"] & > form, html[data-compact-height="true"] & > form': {
+            display: 'flex',
+            flexDirection: 'column',
+            flex: '1 1 auto',
+            minHeight: 0,
+            maxHeight: '100%',
+            overflow: 'hidden',
+          },
+        },
+      },
+    },
+    MuiDialogTitle: {
+      styleOverrides: {
+        root: {
+          'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+            padding: '8px 14px',
+            flexShrink: 0,
+          },
+          '@media (max-height: 540px)': {
+            padding: '8px 14px',
+            flexShrink: 0,
+          },
+        },
+      },
+    },
+    MuiDialogContent: {
+      styleOverrides: {
+        root: {
+          overflowY: 'auto',
+          WebkitOverflowScrolling: 'touch',
+          overscrollBehavior: 'contain',
+          'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+            padding: '10px 14px',
+            flex: '1 1 auto',
+            minHeight: 0,
+          },
+          '@media (max-height: 540px)': {
+            padding: '10px 14px',
+            flex: '1 1 auto',
+            minHeight: 0,
+          },
+        },
+      },
+    },
+    MuiDialogActions: {
+      styleOverrides: {
+        root: {
+          'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+            padding: '6px 14px',
+            flexShrink: 0,
+          },
+          '@media (max-height: 540px)': {
+            padding: '6px 14px',
+            flexShrink: 0,
+          },
+        },
+      },
+    },
   },
 });

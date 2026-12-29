@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { launchpadTheme } from './theme';
+import { initViewportKeyboardAdapter } from './utils/viewportKeyboard';
 import { AuthProvider, RequireAuth, LoginPage, PasswordResetPage, useAuth } from './features/auth';
 import { LaunchpadContainer } from './containers';
 import { UnauthorizedPage, NotFoundPage } from './components';
@@ -19,6 +20,8 @@ const PostLoginRippleHost = () => {
 };
 
 export const App: React.FC = () => {
+  useEffect(() => initViewportKeyboardAdapter(), []);
+
   return (
     <ThemeProvider theme={launchpadTheme}>
       <CssBaseline />
