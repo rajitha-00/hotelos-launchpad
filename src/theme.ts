@@ -50,7 +50,7 @@ export const launchpadTheme = createTheme({
     divider: '#E2E8F0',
   },
   typography: {
-    fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+    fontFamily: "'Quicksand', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
     h1: {
       fontWeight: 800,
       letterSpacing: '-0.025em',
